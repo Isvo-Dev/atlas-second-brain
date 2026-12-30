@@ -1,0 +1,236 @@
+/* Links on the Map that say why: the switch, the names on the lines and the panels at the right. */
+.av-reason-modes > div,
+.av-reason-tools {
+  display: flex;
+  gap: 5px;
+}
+.av-reason-modes .av-btn,
+.av-reason-tools .av-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+.av-reason-modes p {
+  margin: 6px 0 0;
+}
+.av-reason-only {
+  white-space: normal;
+  text-align: start;
+}
+.av-reason-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 11px;
+  font-size: 13px;
+  color: var(--av-ink-secondary);
+}
+.av-reason-legend .av-dot {
+  width: 9px;
+  height: 9px;
+}
+
+.av-map-title > b {
+  margin-inline-end: 6px;
+  font-size: 0.78em;
+  font-weight: 650;
+  color: color-mix(in srgb, var(--dot) 50%, currentColor);
+}
+.av-map-reasons {
+  z-index: 4;
+}
+.av-map-reason {
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: 2px 9px;
+  border: 1px solid #ffffff2e;
+  border-radius: 999px;
+  background: #1c2747f2;
+  color: #e8ecff;
+  font: 500 12px/1.5 var(--atlas-font-sans);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.av-map-reason[data-own="true"] {
+  border-style: dashed;
+  border-color: currentColor;
+}
+.av-map-reason:hover,
+.av-map-reason[data-chosen="true"] {
+  background: #dfe6ff;
+  color: #131a33;
+}
+html:is([data-appearance="drafting"], [data-appearance="ink"]) .av-map-reason {
+  border-color: var(--rule);
+  background: var(--rail);
+  color: var(--atlas-ink);
+}
+html:is([data-appearance="drafting"], [data-appearance="ink"])
+  .av-map-reason:is(:hover, [data-chosen="true"]) {
+  background: var(--atlas-ink);
+  color: var(--rail);
+}
+
+.av-reason-card {
+  width: min(390px, calc(100% - 24px));
+}
+.av-reason-card h2,
+.av-reason-card .av-node-card-body > * {
+  flex: none;
+}
+.av-reason-card h3 {
+  margin: 0;
+}
+.av-reason-card h2.av-node-card-title {
+  font: 600 15px/1.4 var(--atlas-font-sans);
+  color: var(--av-ink);
+}
+.av-reason-card h2:focus {
+  outline: none;
+}
+.av-reason-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.av-reason {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.av-reason + .av-reason {
+  padding-top: 12px;
+  border-top: 1px solid var(--av-border);
+}
+.av-reason > h3 {
+  margin-top: -8px;
+}
+.av-reason-side {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  margin: 0;
+}
+.av-reason-side figcaption {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.av-reason-side blockquote {
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--av-border);
+  border-radius: 6px;
+  background: var(--av-canvas);
+  color: var(--av-ink-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.av-reason-side mark {
+  padding: 0 1px;
+  background: var(--av-amber-soft);
+  color: var(--av-ink);
+  font-weight: 600;
+}
+.av-reason-kind {
+  margin-inline-end: 7px;
+  color: var(--av-ink-secondary);
+  font-size: 12px;
+}
+.av-reason-kind::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.av-reason-remove {
+  justify-self: start;
+}
+.av-reason-name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.av-reason-name .av-btn {
+  flex: none;
+}
+.av-reason ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.av-reason li .av-neighbor-btn {
+  display: block;
+  width: 100%;
+  text-align: start;
+  white-space: normal;
+}
+.av-reason-why {
+  display: block;
+  color: var(--av-muted);
+  white-space: normal;
+}
+.av-reason-form,
+.av-reason-form label,
+.av-reason-form fieldset {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.av-reason-form {
+  gap: 14px;
+}
+.av-reason-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.av-reason-form fieldset label {
+  display: flex;
+  align-items: center;
+}
+.av-reason-form .av-input {
+  width: 100%;
+  min-width: 0;
+}
+.av-reason-undo {
+  position: absolute;
+  inset: auto auto 54px 50%;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 10px 8px 14px;
+  border: 1px solid var(--av-border-strong);
+  border-radius: 10px;
+  background: var(--av-surface);
+  color: var(--av-ink);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+
+/* On a phone the panel would cover most of the Map, so it starts closed there. The scope always stays in view. */
+.av-graph-root .av-hud-toggle {
+  display: none;
+}
+@media (max-width: 640px) {
+  .av-graph-root .av-hud-toggle {
+    display: inline-flex;
+  }
+  .av-graph-root
+    .av-graph-hud[data-closed]
+    > :not(.av-hud-toggle, .av-hud-row) {
+    display: none;
+  }
+}

@@ -1,0 +1,1 @@
+function e(r,s){const o={openAiTemp:{cast:t=>t===""?null:Number(t)},openAiHistory:{cast:t=>Number(t)},similarityThreshold:{cast:t=>parseFloat(t)},topN:{cast:t=>Number(t)},router_id:{cast:t=>t?Number(t):null}};return o.hasOwnProperty(r)?o[r].cast(s):s}export{e as c};

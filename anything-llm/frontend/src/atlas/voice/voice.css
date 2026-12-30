@@ -1,0 +1,183 @@
+/* The voice orb. Each state has its own shape, so it reads without colour and without movement:
+   ready is an empty ring, listening a full disc, thinking an open ring, speaking three bars. */
+.atlas-orb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-orb-word {
+  font-size: var(--atlas-text-control);
+  color: var(--atlas-ink);
+}
+
+.atlas-orb {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 32px;
+  height: 32px;
+  color: var(--atlas-citation);
+}
+
+.atlas-orb::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.atlas-orb i {
+  display: none;
+}
+
+.atlas-orb[data-phase="ready"] {
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-orb[data-phase="listening"] {
+  color: var(--atlas-emerald-ink);
+}
+
+.atlas-orb[data-phase="listening"]::before {
+  background: currentColor;
+  transform: scale(calc(0.8 + var(--voice-level, 0) * 0.45));
+  transition: transform 80ms linear;
+}
+
+.atlas-orb[data-phase="thinking"]::before {
+  border-width: 3px;
+  border-right-color: transparent;
+  animation: atlas-orb-turn 1.4s linear infinite;
+}
+
+.atlas-orb[data-phase="speaking"] i {
+  display: block;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: atlas-orb-speak 0.9s ease-in-out infinite alternate;
+}
+
+.atlas-orb[data-phase="speaking"] i:nth-child(2) {
+  height: 17px;
+  animation-delay: -0.35s;
+}
+
+.atlas-orb[data-phase="speaking"] i:nth-child(3) {
+  animation-delay: -0.7s;
+}
+
+@keyframes atlas-orb-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes atlas-orb-speak {
+  from {
+    transform: scaleY(0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-orb::before,
+  .atlas-orb i {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* The line above the text in the message box, while voice is on. */
+.atlas-voice-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-inline: -20px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--atlas-border);
+}
+
+.atlas-voice-strip:focus {
+  outline: none;
+}
+
+.atlas-voice-hint {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.atlas-voice-words {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+/* What was said, by the person or by Atlas. The hint under it is only about what happens. */
+.atlas-voice-spoken {
+  margin: 0;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+  overflow-wrap: anywhere;
+}
+
+/* A long question or sentence shows its first two lines here. All of it is in the chat. */
+.atlas-voice-spoken {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.atlas-voice-hint.is-problem {
+  color: var(--atlas-rose-ink);
+}
+
+.atlas-voice-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.atlas-voice-leaves {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-voice-step {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+.atlas-voice-step > p {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+/* On is a filled button, not only another colour of the sign. */
+.atlas-btn.atlas-voice-btn[aria-pressed="true"] {
+  border-radius: 50%;
+  background: var(--atlas-indigo);
+  color: var(--on-action);
+}

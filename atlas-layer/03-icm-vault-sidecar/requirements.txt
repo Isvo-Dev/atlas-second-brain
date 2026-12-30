@@ -1,0 +1,15 @@
+# Cross-platform dependencies for Atlas ICM Vault & Ingestion Sidecar
+# Works on Windows (CPU / RTX), macOS Apple Silicon (M1-M4, 8GB/16GB unified RAM), and Linux.
+# Zero CUDA-only or Windows-only hard dependencies.
+
+# Tier 1: PDF & scanned image OCR (ONNX Runtime CPU, Hebrew RTL + English)
+# License: Apache-2.0 (source code); Datalab model weights terms (free for personal/research/<$5M commercial)
+indra-ocr>=0.1.0
+
+# Tier 2: Office documents (DOCX/PPTX/XLSX/HTML) & complex tables (CPU / Apple MPS)
+# License: MIT (core package; verify underlying model/dependency licenses before redistribution)
+docling>=2.0.0
+
+# Media STT: Local speech-to-text for audio-bearing reels (CPU int8, MacBook Air safe; optional graceful fallback)
+# License: MIT (faster-whisper + CTranslate2 MIT; Whisper tiny/base weights MIT)
+faster-whisper>=1.0.0

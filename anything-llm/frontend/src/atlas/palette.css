@@ -1,0 +1,124 @@
+/* Ctrl+K palette and the questions in Find patterns. Shared blocks (atlas-*)
+   live in linear-studio.css. */
+
+/* The palette hangs from the top, so it does not jump while the list changes. */
+.atlas-palette-backdrop.atlas-modal-backdrop {
+  align-items: flex-start;
+  padding-top: min(12vh, 96px);
+}
+.atlas-palette.atlas-modal-dialog {
+  max-width: 600px;
+}
+.atlas-palette .atlas-modal-header {
+  gap: 8px;
+}
+.atlas-palette-search-icon {
+  flex-shrink: 0;
+  color: var(--atlas-citation);
+}
+.atlas-palette .atlas-palette-input {
+  flex: 1;
+  min-width: 0;
+  border-color: transparent;
+  background: transparent;
+  font-size: var(--atlas-text-reading);
+  line-height: 24px;
+}
+/* The line under the header shows the focus instead of a ring. */
+.atlas-palette.atlas-modal-dialog
+  .atlas-modal-header
+  .atlas-input.atlas-palette-input:is(:focus, :focus-visible) {
+  border-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+.atlas-palette .atlas-modal-header:focus-within {
+  box-shadow: inset 0 -2px var(--atlas-citation);
+}
+.atlas-palette .atlas-modal-body {
+  max-height: 56vh;
+  overflow-y: auto;
+  padding: 8px;
+  gap: 8px;
+}
+.atlas-palette-list {
+  display: grid;
+  gap: 12px;
+}
+.atlas-palette-heading {
+  padding: 4px 10px;
+  font-weight: 600;
+}
+.atlas-palette-option {
+  align-items: center;
+  scroll-margin-block: 36px;
+}
+.atlas-palette-option > svg {
+  flex-shrink: 0;
+}
+.atlas-palette-option-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  overflow-wrap: anywhere;
+}
+.atlas-palette .atlas-menu-item.atlas-palette-option[aria-selected="true"] {
+  background: var(--atlas-indigo-bg);
+  border-color: var(--atlas-indigo-border);
+}
+.atlas-palette-option[aria-selected="true"] .atlas-meta {
+  color: var(--atlas-ink);
+}
+.atlas-palette-note:not(:empty) {
+  padding: 4px 10px;
+}
+/* Stays in the page while empty, so a screen reader hears the next message. */
+.atlas-palette-note:empty {
+  margin-bottom: -8px;
+}
+.atlas-palette-keys.atlas-modal-footer {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 16px;
+}
+.atlas-palette-keys kbd {
+  font-family: var(--atlas-font-mono);
+  font-size: var(--atlas-text-label);
+  color: var(--atlas-ink);
+}
+
+/* Find patterns: four questions, each with what it answers */
+.atlas-analyst-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 8px;
+}
+.atlas-analyst-choice.atlas-menu-item {
+  border-color: var(--atlas-border);
+}
+.atlas-analyst-choice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.atlas-analyst-choice-name {
+  display: block;
+  font-weight: 600;
+}
+.atlas-analyst-choice-answer {
+  display: block;
+}
+.atlas-analyst-choices
+  .atlas-menu-item.atlas-analyst-choice[aria-pressed="true"] {
+  background: var(--atlas-indigo-bg);
+  border-color: var(--atlas-indigo-border);
+}
+.atlas-analyst-choice[aria-pressed="true"] .atlas-meta {
+  color: var(--atlas-ink);
+}
+.atlas-analyst-choice.atlas-menu-item:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 2px;
+}

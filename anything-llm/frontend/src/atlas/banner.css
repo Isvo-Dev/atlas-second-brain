@@ -1,0 +1,110 @@
+/* ScopeBanner and its menus. Shared classes live in linear-studio.css. */
+
+/* Both menus hang from the edge of their group, so they stay inside the panel. */
+.atlas-scope-left,
+.atlas-scope-actions {
+  position: relative;
+}
+
+.atlas-scope-actions {
+  margin-inline-start: auto;
+}
+
+.atlas-banner-name {
+  min-width: 0;
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--atlas-text-control);
+  font-weight: 600;
+}
+
+.atlas-tab-count {
+  font-size: var(--atlas-text-label);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-scope-left .atlas-scope-mode-btn {
+  flex-shrink: 0;
+  min-height: 32px;
+}
+
+.atlas-banner-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 30;
+}
+
+.atlas-banner-menu.is-end {
+  inset-inline: auto 0;
+}
+
+.atlas-banner-menu > .atlas-help,
+.atlas-banner-menu > .atlas-field-label {
+  padding: 6px 10px;
+}
+
+.atlas-banner-menu [role="menu"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-banner-menu .atlas-menu-item > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.atlas-banner-menu .atlas-menu-item strong {
+  display: block;
+  font-weight: 600;
+}
+
+.atlas-banner-menu .atlas-menu-item small {
+  display: block;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-banner-notice {
+  flex-shrink: 0;
+  margin: 8px 12px;
+}
+
+.atlas-banner-notice > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.atlas-banner-notice ul {
+  max-height: 120px;
+  margin: 4px 0 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.atlas-video-dialog h2 {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-video-dialog .atlas-modal-header .atlas-btn {
+  flex-shrink: 0;
+  margin-inline-start: 8px;
+}
+
+@media (max-width: 640px) {
+  .atlas-scope-left,
+  .atlas-scope-actions {
+    flex-wrap: wrap;
+  }
+
+  .atlas-scope-actions {
+    flex-shrink: 1;
+  }
+}

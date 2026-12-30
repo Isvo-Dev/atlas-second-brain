@@ -1,0 +1,31 @@
+const { createWorkspace } = require("../../../../atlas/newWorkspace");
+
+/**
+ * Handle the creation of a new workspace.
+ * @param {object} params - The parameters for the function
+ * @param {import("../../commands/index").BotContext} params.ctx
+ * @param {number} params.chatId
+ * @param {{id: string}} params.query - Telegram callback query object
+ */
+async function handleWorkspaceCreate({ ctx, chatId, query } = {}) {
+  const botName = ctx.config.bot_username || "Bot";
+  const wsName = `${botName} Workspace`;
+  const { workspace, message: error } = await createWorkspace(wsName);
+  if (error || !workspace) {
+    await ctx.bot.answerCallbackQuery(query.id, {
+      text: "Failed to create workspace.",
+    });
+    return;
+  }
+
+  ctx.setState(chatId, { workspaceSlug: workspace.slug, threadSlug: null });
+  await ctx.bot.answerCallbackQuery(query.id, {
+    text: "Workspace created!",
+  });
+  await ctx.bot.sendMessage(
+    chatId,
+    `Created and switched to "${workspace.name}". You can start chatting now!`
+  );
+}
+
+module.exports = { handleWorkspaceCreate };

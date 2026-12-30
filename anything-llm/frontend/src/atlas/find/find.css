@@ -1,0 +1,302 @@
+/* Find new sources. Shared classes live in linear-studio.css. */
+.atlas-find {
+  height: 100%;
+  overflow-y: auto;
+  color: var(--atlas-ink);
+  /* For ticks and lists that the browser draws. */
+  color-scheme: dark;
+}
+
+[data-theme="light"] .atlas-find {
+  color-scheme: light;
+}
+
+.atlas-find-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 40px 20px;
+  /* Names and titles of strangers can be one very long word. */
+  overflow-wrap: anywhere;
+}
+
+.atlas-find .atlas-card > .atlas-btn {
+  margin-top: 14px;
+}
+
+.atlas-find-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.atlas-find-line {
+  display: flex;
+  gap: 8px;
+}
+
+.atlas-find-line > .atlas-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.atlas-find-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.atlas-find-off {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--atlas-citation);
+  font-size: var(--atlas-text-control);
+  text-decoration: underline;
+}
+
+.atlas-find-busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-find-failed {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  list-style: none;
+}
+
+.atlas-find-results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-find-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 600;
+}
+
+.atlas-find-title > a {
+  color: var(--atlas-ink);
+}
+
+.atlas-find-title > a:hover {
+  text-decoration: underline;
+}
+
+.atlas-find-title svg {
+  display: inline;
+  margin-inline-start: 6px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-find-extract {
+  margin: 8px 0 0;
+  font-size: var(--atlas-text-control);
+  line-height: 21px;
+}
+
+.atlas-find-extract,
+.atlas-find-title > a {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+/* One line of text is enough to choose by. */
+.atlas-find-extract {
+  -webkit-line-clamp: 2;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-find-title > a {
+  -webkit-line-clamp: 3;
+}
+
+.atlas-find-intro,
+.atlas-find-exact,
+.atlas-find-more p,
+.atlas-find-saves {
+  margin: 0;
+}
+
+.atlas-find-more summary {
+  cursor: pointer;
+}
+
+.atlas-find-more p,
+.atlas-find-more button {
+  margin-top: 8px;
+}
+
+.atlas-find-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.atlas-find-group {
+  margin: 0 0 2px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.atlas-find-groups .atlas-find-results {
+  margin-top: 10px;
+}
+
+.atlas-find-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.atlas-find-result > div {
+  min-width: 0;
+}
+
+.atlas-find-result.is-ticked {
+  border-color: var(--atlas-indigo);
+}
+
+.atlas-find-result > input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--atlas-indigo);
+}
+
+.atlas-find-state {
+  margin: 8px 0 0;
+}
+
+.atlas-find-state svg,
+.atlas-find-addname svg {
+  display: inline;
+}
+
+.atlas-find-rest {
+  margin-top: 10px;
+}
+
+.atlas-find-videos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.atlas-find-videos > .atlas-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Stays in view, so ticking and adding belong together. */
+.atlas-find-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--atlas-border-strong);
+  border-radius: 12px;
+  background: var(--atlas-canvas);
+  box-shadow: 0 -6px 24px rgb(0 0 0 / 18%);
+}
+
+.atlas-find-bar p {
+  margin: 0;
+}
+
+.atlas-find-barline,
+.atlas-find-addshead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.atlas-find-barline > span,
+.atlas-find-addshead > strong {
+  flex: 1 1 140px;
+}
+
+.atlas-find-barline > .atlas-input {
+  flex: 0 1 220px;
+}
+
+.atlas-find-adds ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(240px, 28vh);
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.atlas-find-adds li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+}
+
+.atlas-find-addname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--atlas-text-control);
+}
+
+.atlas-find-adds li > .atlas-meta {
+  grid-column: 1;
+}
+
+.atlas-find-adds li > button {
+  grid-area: 1 / 2;
+}
+
+.atlas-find-adds summary {
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.atlas-find-adds progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 5px;
+  accent-color: var(--atlas-indigo);
+}
+
+.atlas-find-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.atlas-find-points .atlas-meta {
+  display: block;
+}
+
+.atlas-find-points a {
+  text-decoration: underline;
+}

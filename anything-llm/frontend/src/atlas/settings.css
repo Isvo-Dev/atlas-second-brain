@@ -1,0 +1,398 @@
+/* Atlas settings and feedback. Shared blocks live in linear-studio.css. */
+.atlas-set-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.atlas-set-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atlas-set-between {
+  justify-content: space-between;
+}
+
+.atlas-set-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.atlas-set-row-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--atlas-ink);
+}
+
+/* Settings > Advanced */
+.atlas-set-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-set-link {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--control, 8px);
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-set-link:hover {
+  background: var(--atlas-hover);
+}
+
+.atlas-set-link:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 2px;
+}
+
+.atlas-set-link > svg {
+  flex-shrink: 0;
+}
+
+.atlas-set-quiet {
+  color: var(--atlas-ink-muted);
+}
+
+/* This computer */
+.atlas-set-meter {
+  display: grid;
+  gap: 4px;
+}
+
+.atlas-set-meter > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+/* Workspace settings */
+.atlas-ws-field {
+  display: grid;
+  gap: 8px;
+}
+
+.atlas-ws-field + .atlas-ws-field {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-ws-field > .atlas-help {
+  margin: 0;
+  max-width: var(--atlas-measure);
+}
+
+.atlas-ws-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--atlas-ink);
+}
+
+.atlas-ws-short {
+  width: 100%;
+  max-width: 420px;
+}
+
+.atlas-input.atlas-ws-number {
+  width: 120px;
+}
+
+.atlas-ws-text {
+  min-height: 96px;
+  resize: vertical;
+  font-family: var(--atlas-font-reading);
+  line-height: 1.5;
+}
+
+.atlas-ws-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.atlas-ws-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--control, 8px);
+  cursor: pointer;
+}
+
+.atlas-ws-choice:hover {
+  background: var(--atlas-hover);
+}
+
+.atlas-ws-choice:has(input:checked) {
+  border-color: var(--atlas-indigo-border);
+  background: var(--atlas-indigo-bg);
+}
+
+.atlas-ws-choice:has(input:focus-visible) {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 2px;
+}
+
+.atlas-ws-choice input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.atlas-ws-choice > span,
+.atlas-ws-provider > span {
+  display: grid;
+  gap: 2px;
+}
+
+.atlas-ws-field + .atlas-ws-more {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-ws-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-btn.atlas-ws-danger {
+  background: var(--atlas-rose-bg);
+  border-color: var(--atlas-rose-border);
+  color: var(--atlas-rose-ink);
+}
+
+.atlas-btn.atlas-ws-danger:hover:not(:disabled) {
+  border-color: var(--atlas-rose);
+}
+
+.atlas-ws-provider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--control, 8px);
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.atlas-ws-provider:hover {
+  background: var(--atlas-hover);
+}
+
+.atlas-ws-provider[aria-pressed="true"] {
+  background: var(--atlas-indigo-bg);
+}
+
+.atlas-ws-provider-details {
+  margin: 4px 0 8px 8px;
+}
+
+.atlas-modal-dialog.atlas-ws-dialog {
+  max-width: 640px;
+}
+
+.atlas-ws-dialog:focus {
+  outline: none;
+}
+
+.atlas-ws-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.atlas-ws-scroll > * {
+  flex-shrink: 0;
+}
+
+.atlas-ws-version {
+  margin: 0;
+  max-width: var(--atlas-measure);
+  font-family: var(--atlas-font-reading);
+  font-size: var(--atlas-text-control);
+  line-height: 1.5;
+  color: var(--atlas-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.atlas-ws-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: var(--atlas-text-control);
+  color: var(--atlas-ink);
+  cursor: pointer;
+}
+
+.atlas-ws-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: var(--atlas-text-control);
+  text-align: start;
+  color: var(--atlas-ink);
+}
+
+.atlas-ws-table :is(th, td) {
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--atlas-border);
+  font-weight: 500;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.atlas-ws-table thead th {
+  font-size: var(--atlas-text-label);
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-row.atlas-set-wrap {
+  flex-wrap: wrap;
+}
+
+.atlas-set-break {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-set-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+  font-size: var(--atlas-text-control);
+  line-height: 21px;
+  color: var(--atlas-ink);
+}
+
+.atlas-set-active-name {
+  margin: 0;
+  font-size: var(--atlas-text-section);
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--atlas-ink);
+  overflow-wrap: anywhere;
+}
+
+.atlas-model-option.atlas-set-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: default;
+}
+
+.atlas-set-option > label {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.atlas-set-option input[type="radio"] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.atlas-set-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--control, 8px);
+  background: var(--atlas-canvas);
+}
+
+.atlas-details[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* The sample uses the same spacing tokens as the bars and cards it stands for. */
+.atlas-set-sample {
+  margin: 4px 0 10px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--atlas-radius-card);
+  background: var(--atlas-canvas);
+  color: var(--atlas-ink);
+  overflow: hidden;
+}
+
+.atlas-set-sample-bar {
+  padding: var(--atlas-density-pad-y) var(--atlas-density-pad-x);
+  border-bottom: 1px solid var(--atlas-border);
+  background: var(--atlas-sidebar);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.atlas-set-sample-text {
+  margin: 0;
+  padding: var(--atlas-density-pad-y) var(--atlas-density-pad-x);
+  line-height: 1.5;
+}
+
+/* Feedback */
+
+.atlas-feedback-banner {
+  flex-wrap: wrap;
+  max-width: calc(100vw - 32px);
+}
+
+/* A long model name wraps inside its card. */
+.atlas-set-option .atlas-btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+/* Settings that only an administrator changes. It adds no box of its own. */
+.atlas-for-everybody {
+  display: contents;
+}
+.atlas-for-everybody:disabled button {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.atlas-restore-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

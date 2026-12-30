@@ -1,0 +1,146 @@
+/* Settings > Keys and logins. */
+.atlas-keys {
+  display: grid;
+  gap: 12px;
+}
+
+.atlas-key-intro,
+.atlas-key-note p {
+  margin: 0;
+  max-width: var(--atlas-measure);
+}
+
+.atlas-keys .atlas-help {
+  margin: 2px 0 0;
+}
+
+.atlas-key-form {
+  display: grid;
+  gap: 6px;
+}
+
+.atlas-input.atlas-key-input {
+  flex: 1 1 240px;
+  width: auto;
+  max-width: 420px;
+}
+
+.atlas-key-error {
+  margin: 0;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-rose-ink);
+}
+
+.atlas-key-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--control, 8px);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+.atlas-key-service + .atlas-key-service {
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-key-service {
+  padding: 10px 0;
+}
+
+.atlas-key-service:first-child {
+  padding-top: 0;
+}
+
+.atlas-key-service:last-child {
+  padding-bottom: 0;
+}
+
+/* The text takes the width it needs. State and button go below it when it is narrow. */
+.atlas-key-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.atlas-key-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.atlas-key-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.atlas-card-title + .atlas-key-list {
+  margin-top: 10px;
+}
+
+.atlas-key-service.is-later .atlas-set-row-title {
+  font-weight: 400;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-key-part {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.atlas-keys .atlas-help.atlas-key-wait {
+  margin-bottom: 8px;
+}
+
+.atlas-key-list,
+.atlas-key-plain {
+  margin: 0;
+  list-style: none;
+}
+
+.atlas-key-list:not(.atlas-card),
+.atlas-key-plain {
+  padding: 0;
+}
+
+.atlas-key-plain {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-key-plain strong {
+  font-weight: 500;
+  color: var(--atlas-ink);
+}
+
+.atlas-key-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--atlas-ink);
+  cursor: pointer;
+}
+
+.atlas-key-fold[open] > summary {
+  margin-bottom: 10px;
+}
+
+/* No line between the heading and the first use. */
+.atlas-key-part .atlas-field-label + .atlas-key-use {
+  border-top: 0;
+}

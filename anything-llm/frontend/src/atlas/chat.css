@@ -1,0 +1,143 @@
+/* The conversation: an empty chat, and the sources and actions under an answer.
+   Shared blocks (buttons, menus, chips) come from linear-studio.css. */
+
+/* The settings button stands in the top 48px: nothing scrolls under them. */
+.atlas-start {
+  box-sizing: border-box;
+  padding: 48px 0 24px;
+  overflow-y: auto;
+  justify-content: center;
+  justify-content: safe center;
+}
+
+.atlas-page-title.atlas-start-title {
+  font-size: clamp(28px, 2.4vw + 12px, 40px);
+  line-height: 1.2;
+  margin-bottom: 24px;
+  padding-inline: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.atlas-start-title + .atlas-start-note {
+  margin: -16px 0 24px;
+  padding-inline: 16px;
+  text-align: center;
+}
+
+.atlas-btn.atlas-start-add {
+  margin-top: 16px;
+}
+
+.atlas-chat-column {
+  box-sizing: border-box;
+  padding-top: 48px;
+}
+
+.atlas-chat-latest {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+@media (max-width: 767px) {
+  .atlas-start {
+    padding-top: 56px;
+    padding-bottom: 16px;
+  }
+}
+
+.atlas-answer-sources .atlas-citation-chip {
+  min-height: 32px;
+}
+
+.atlas-answer-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.atlas-answer-menu {
+  position: absolute;
+  /* Ends with the row, but never starts left of a short one. */
+  left: max(0px, calc(100% - 260px));
+  z-index: 20;
+  width: 260px;
+}
+
+.atlas-answer-menu[hidden] {
+  display: none;
+}
+
+.atlas-answer-made {
+  padding: 6px 10px;
+  border-top: 1px solid var(--atlas-border);
+  overflow-wrap: anywhere;
+}
+
+/* Beside another pane or on a phone the text keeps a margin to the panel. */
+.atlas-start,
+.atlas-chat-column :is(#chat-history, #prompt-input-wrapper) {
+  padding-inline: 12px;
+}
+
+/* A line of an answer holds 60 to 75 characters. 1ch is wider than an average letter. */
+#chat-history.markdown :is(p, li, h1, h2, h3) {
+  max-width: min(100%, 54ch);
+}
+
+/* The Memories panel stands beside the chat, so it needs a ground of its own. */
+.atlas-memories {
+  max-height: calc(100% - 32px);
+  margin: 16px 16px 16px 0;
+  padding: 20px;
+  background: var(--rail);
+  border: 1px solid var(--rule);
+  border-radius: var(--frame);
+}
+
+/* Only the last answer shows its buttons all the time. Earlier ones show them
+   on demand; they stay reachable by keyboard, and touch screens always show
+   them. */
+@media (hover: hover) {
+  .atlas-msg-earlier:not(:hover, :focus-within, :has([aria-expanded="true"]))
+    .atlas-answer-actions {
+    opacity: 0;
+  }
+}
+
+/* One calm, solid surface behind all messages, so that no pattern or scenery
+   shows through the text. The messages on it have no frame of their own. */
+.atlas-chat-stream {
+  --atlas-stream: var(--atlas-canvas);
+  --atlas-bubble: var(--atlas-elevated);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 16px;
+  background: var(--atlas-stream);
+}
+
+html[data-theme="light"] .atlas-chat-stream {
+  --atlas-stream: #ffffff;
+  --atlas-bubble: color-mix(in srgb, var(--atlas-canvas) 92%, var(--atlas-ink));
+}
+
+.atlas-chat-stream .atlas-user-bubble {
+  border: 0;
+  box-shadow: none;
+  background: var(--atlas-bubble);
+}
+
+@media (max-width: 767px) {
+  .atlas-chat-stream {
+    padding-inline: 4px;
+  }
+}

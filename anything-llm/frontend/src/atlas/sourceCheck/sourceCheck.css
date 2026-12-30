@@ -1,0 +1,130 @@
+/* "Check sources": what was found, under a report or an answer. */
+
+.atlas-check {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 24px;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--atlas-border-strong);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  scroll-margin-top: 8px;
+}
+
+.atlas-artifact-body > .atlas-check {
+  padding: 16px 18px;
+  margin-top: 8px;
+}
+
+.atlas-check p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-check .atlas-check-headline {
+  font-weight: 600;
+}
+
+.atlas-check-group {
+  border-top: 1px solid var(--atlas-border);
+  padding-top: 10px;
+}
+
+.atlas-check-group > summary {
+  padding: 4px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.atlas-check-group > summary:focus-visible {
+  outline: 2px solid var(--atlas-indigo);
+  outline-offset: 2px;
+}
+
+.atlas-check-group > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-check-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.atlas-check-item + .atlas-check-item {
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-check-item .atlas-btn {
+  height: auto;
+  min-height: 32px;
+  max-width: 100%;
+  text-align: start;
+  white-space: normal;
+}
+
+.atlas-check-item .atlas-btn > svg {
+  flex-shrink: 0;
+}
+
+.atlas-check-item .atlas-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-check-passage {
+  margin: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--atlas-border-strong);
+  color: var(--atlas-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.atlas-check-changes {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.atlas-check-changes dt {
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-check-changes dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Underlined as well, so that nobody needs the colour to see it. */
+.atlas-check-changes mark {
+  background: var(--atlas-amber-bg);
+  color: var(--atlas-amber-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .atlas-check-changes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* With one more button the reader's Close would leave a phone screen. */
+@media (max-width: 480px) {
+  .av-drawer-panel .av-drawer-actions {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+  }
+}

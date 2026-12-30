@@ -1,0 +1,42 @@
+/* What Atlas does while a person waits for an answer. */
+
+.atlas-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-block: 8px;
+  font-family: var(--atlas-font-sans);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+.atlas-progress > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atlas-progress > [data-done] {
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--atlas-citation);
+  animation: atlas-progress-breathe 2s ease-in-out infinite;
+}
+
+@keyframes atlas-progress-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-progress-dot {
+    animation: none;
+  }
+}

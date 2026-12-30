@@ -1,0 +1,22 @@
+# What Atlas creates on your computer stays there: documents, chats, settings, models, installed parts.
+.local/
+anything-llm/server/storage/
+anything-llm/collector/hotdir/
+anything-llm/collector/storage/
+anything-llm/frontend/dist/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+.DS_Store

@@ -1,0 +1,32 @@
+/* Asking about a passage: the button at the selection. The passage itself is a
+   chip in the message box, see composer.css. */
+
+.atlas-passage {
+  position: relative;
+}
+
+.atlas-btn.atlas-passage-ask {
+  position: absolute;
+  z-index: 15;
+  background: var(--atlas-elevated);
+  border-color: var(--atlas-border-strong);
+  color: var(--atlas-ink);
+  box-shadow: var(--relief);
+  white-space: nowrap;
+  /* Its words are not part of the answer, also when that is copied. */
+  -webkit-user-select: none;
+  user-select: none;
+  animation: atlas-passage-in var(--atlas-dur-fast) var(--atlas-ease-out);
+}
+
+@keyframes atlas-passage-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-btn.atlas-passage-ask {
+    animation: none;
+  }
+}

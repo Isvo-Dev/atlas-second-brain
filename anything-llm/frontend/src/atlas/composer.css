@@ -1,0 +1,404 @@
+/* The message box: its row of buttons, its menus and the notices above it.
+   Shared blocks come from linear-studio.css. */
+
+.atlas-notice.atlas-draft-notice {
+  width: 100%;
+  max-width: 750px;
+  margin-bottom: 8px;
+}
+
+.atlas-draft-notice-text {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.atlas-draft-notice-text > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.atlas-composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- The row inside the message box ---------- */
+.atlas-composer-skill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.atlas-source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border: 1px solid var(--atlas-indigo-border);
+  border-radius: 8px;
+  background: var(--atlas-indigo-bg);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+}
+
+.atlas-source-chip > svg {
+  flex-shrink: 0;
+}
+
+.atlas-source-chip-text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  min-width: 0;
+}
+
+.atlas-source-chip-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-source-chip-note {
+  color: var(--atlas-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.atlas-source-chip[data-failed] {
+  border-color: var(--atlas-amber);
+}
+
+.atlas-source-chip > button:last-child {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-block: -4px;
+  margin-inline-end: -10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--atlas-ink-muted);
+  cursor: pointer;
+}
+
+.atlas-source-chip button:hover {
+  background: var(--atlas-hover);
+  color: var(--atlas-ink);
+}
+
+.atlas-source-chip button:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: -2px;
+}
+
+/* A passage opens to its full text. A long one scrolls inside the chip. */
+.atlas-quote-chip > .atlas-source-chip-text {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.atlas-quote-chip[data-open] {
+  align-items: flex-start;
+}
+
+.atlas-quote-chip[data-open] .atlas-source-chip-name {
+  max-height: 120px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.atlas-composer-row {
+  container: atlas-composer-row / inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-inline: -8px;
+  padding-block: 10px 12px;
+}
+
+.atlas-composer-row .atlas-chat-bar {
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 2px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-composer-row .atlas-chat-bar > .atlas-btn {
+  flex-shrink: 0;
+}
+
+.atlas-btn.atlas-icon-btn {
+  position: relative;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+/* Dictate and Talk: an icon with its word, only the icon where the row is narrow. */
+.atlas-btn.atlas-speak-btn {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding-inline: 8px;
+}
+
+.atlas-btn.atlas-speak-btn[aria-pressed="true"],
+.atlas-btn.atlas-icon-btn[aria-pressed="true"],
+.atlas-btn-quiet[aria-expanded="true"] {
+  background: var(--atlas-hover);
+  color: var(--atlas-ink);
+}
+
+.atlas-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  padding-inline: 3px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--atlas-indigo);
+  color: var(--on-action);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.atlas-composer-row .atlas-chat-bar > .atlas-model-btn {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.atlas-model-btn > svg {
+  flex-shrink: 0;
+}
+
+.atlas-model-btn > .is-local {
+  color: var(--atlas-emerald-ink);
+}
+
+.atlas-model-btn > .is-cloud {
+  color: var(--atlas-amber-ink);
+}
+
+.atlas-model-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-model-short {
+  display: none;
+}
+
+@container atlas-composer-row (max-width: 520px) {
+  .atlas-composer-label {
+    display: none;
+  }
+  .atlas-model-short {
+    display: inline;
+  }
+  .atlas-composer-row .atlas-chat-bar > .atlas-btn:not(.atlas-icon-btn) {
+    padding-inline: 7px;
+  }
+}
+
+/* ---------- The question before a download, in the menu and the settings ---------- */
+.atlas-download-question {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--atlas-indigo-border);
+  border-radius: 8px;
+  background: var(--atlas-indigo-bg);
+  color: var(--atlas-ink);
+  font-size: var(--atlas-text-control);
+}
+
+.atlas-download-question p {
+  flex: 1 1 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Menus that belong to a button ---------- */
+.atlas-anchored-menu {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  max-width: min(360px, calc(100vw - 24px));
+  overflow-y: auto;
+  font-family: var(--atlas-font-sans);
+  scrollbar-color: var(--atlas-border-strong) transparent;
+}
+
+.atlas-anchored-menu:focus {
+  outline: none;
+}
+
+/* Without this the rows shrink instead of letting the menu scroll. */
+.atlas-anchored-menu > * {
+  flex-shrink: 0;
+}
+
+/* The menu lies outside the panels that normally give buttons their ring. */
+.atlas-anchored-menu :is(button, input, select):focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: -2px;
+}
+
+.atlas-anchored-menu > .atlas-field-label {
+  padding: 8px 10px 4px;
+}
+
+.atlas-anchored-menu .atlas-menu-item > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-menu-item > .atlas-menu-caret {
+  align-self: center;
+  margin-inline-start: auto;
+}
+
+.atlas-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+.atlas-menu-row > .atlas-input {
+  width: auto;
+}
+
+.atlas-menu-note {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-menu-last {
+  border-top: 1px solid var(--atlas-border);
+  border-radius: 0 0 8px 8px;
+}
+
+.atlas-menu-sub {
+  align-self: flex-start;
+  margin-inline-start: 28px;
+}
+
+.atlas-menu-formats {
+  display: flex;
+  flex-direction: column;
+  padding-inline-start: 16px;
+}
+
+.atlas-menu-files {
+  border-top: 1px solid var(--atlas-border);
+}
+
+/* The three models stand side by side, and below each other on a phone. */
+.atlas-anchored-menu.atlas-model-menu {
+  width: 740px;
+  max-width: calc(100vw - 24px);
+}
+
+.atlas-model-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  padding: 4px;
+}
+
+.atlas-menu-item.atlas-model-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--atlas-border);
+  border-radius: 8px;
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.atlas-model-choice[aria-pressed="true"] {
+  border-color: var(--atlas-indigo-border);
+  background: var(--atlas-indigo-bg);
+}
+
+.atlas-model-choice strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.atlas-model-choice small {
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  color: var(--atlas-ink-muted);
+}
+
+/* The name and the button end at the same height in each card. */
+.atlas-model-choice > .atlas-model-tag {
+  margin-top: auto;
+}
+
+/* The small icon buttons inside the message box get the common height. */
+#prompt-input-wrapper button {
+  min-height: 32px;
+  min-width: 32px;
+}
+
+/* ---------- Short messages ----------
+   Where there is a message box they come from above, or they would cover it. */
+body:has(#primary-prompt-input) .Toastify__toast-container--bottom-center {
+  top: 1em;
+  bottom: auto;
+}
+
+body:has(#primary-prompt-input) .Toastify__bounce-enter--bottom-center {
+  animation-name: Toastify__bounceInDown;
+}
+
+body:has(#primary-prompt-input) .Toastify__bounce-exit--bottom-center {
+  animation-name: Toastify__bounceOutUp;
+}

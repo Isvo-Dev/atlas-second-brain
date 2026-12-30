@@ -1,0 +1,123 @@
+/* Adding a podcast episode, and reading one. */
+.atlas-podcast-dialog:focus {
+  outline: none;
+}
+
+.atlas-podcast-dialog .atlas-modal-body > p {
+  margin: 0;
+}
+
+.atlas-podcast-choose {
+  margin-inline-end: auto;
+}
+
+.atlas-podcast-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-podcast-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--atlas-border-strong);
+}
+
+.atlas-podcast-progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.atlas-podcast-progress progress::-webkit-progress-value {
+  background: var(--atlas-indigo);
+}
+
+.atlas-podcast-progress progress::-moz-progress-bar {
+  background: var(--atlas-indigo);
+}
+
+.atlas-podcast-episodes {
+  max-height: min(320px, 50vh);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.atlas-podcast-episodes :is(strong, small) {
+  display: block;
+}
+
+.atlas-podcast-episodes strong {
+  font-weight: 600;
+}
+
+.atlas-podcast-episodes small {
+  font-size: var(--atlas-text-label);
+  color: var(--atlas-ink-muted);
+}
+
+.av-podcast {
+  width: 100%;
+  max-width: 680px;
+  color: var(--av-ink);
+}
+
+/* Stays in view while the text moves under it. */
+.av-podcast audio {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  /* Hides the text that moves past its round corners and above it. */
+  background: var(--av-canvas);
+  box-shadow: 0 -16px 0 var(--av-canvas);
+  color-scheme: dark;
+}
+
+[data-theme="light"] .av-podcast audio {
+  color-scheme: light;
+}
+
+.av-podcast h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.av-podcast-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  padding: 3px 6px;
+  border-radius: var(--av-radius-sm);
+  font-size: var(--atlas-text-reading, 16px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.av-podcast-line[aria-current] {
+  background: var(--av-amber-soft);
+}
+
+.av-podcast-line button {
+  flex: 0 0 auto;
+  min-width: 56px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--av-radius-sm);
+  background: transparent;
+  color: var(--av-indigo-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  text-decoration: underline;
+  cursor: pointer;
+}

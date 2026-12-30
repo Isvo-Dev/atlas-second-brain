@@ -1,0 +1,40 @@
+/* The questions that can follow the last answer. */
+
+.atlas-next {
+  padding: 0 0 8px;
+  font-family: var(--atlas-font-sans);
+}
+
+.markdown .atlas-next > h2.atlas-meta {
+  margin: 0 0 2px;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.markdown .atlas-next :is(ul, li) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-next .atlas-btn {
+  align-items: flex-start;
+  max-width: 100%;
+  height: auto;
+  min-height: 32px;
+  margin-inline-start: -10px;
+  text-align: start;
+  white-space: normal;
+}
+
+.atlas-next .atlas-btn > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.atlas-next .atlas-btn > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

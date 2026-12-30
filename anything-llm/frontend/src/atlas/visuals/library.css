@@ -1,0 +1,766 @@
+/* Shelf, Map list and Analyst. Shared blocks (atlas-*) live in linear-studio.css. */
+
+/* Buttons and fields are at least 32px high in the Shelf and the Map. */
+:is(.av-shelf-root, .av-graph-root, .av-map-list) .av-btn {
+  height: auto;
+  min-height: 32px;
+}
+.av-graph-root .av-btn-icon {
+  width: 32px;
+  flex-shrink: 0;
+}
+:is(.av-shelf-root, .av-graph-root) .av-input {
+  height: 32px;
+}
+.av-graph-root :is(.av-hud-cat-pill, .av-hud-ac-item, .av-neighbor-btn) {
+  height: auto;
+  min-height: 32px;
+}
+:is(.av-shelf-root, .av-graph-root, .av-map-list) .av-btn:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 2px;
+}
+
+/* Source table: Map list */
+.av-source-table {
+  container-type: inline-size;
+}
+.av-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.av-source-head,
+.av-source-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 84px 100px 132px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--av-border);
+}
+/* The Map adds a column when it shows all workspaces. */
+.av-source-table-ws :is(.av-source-head, .av-source-row) {
+  grid-template-columns: 84px minmax(0, 1fr) minmax(0, 140px) 84px 100px 132px;
+}
+.av-source-row > .av-badge {
+  justify-self: start;
+}
+.av-source-row .atlas-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.av-source-row .av-source-actions {
+  justify-content: flex-end;
+}
+@container (max-width: 640px) {
+  .av-source-head {
+    display: none;
+  }
+  .av-source-table .av-source-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .av-source-row .av-source-row-title {
+    flex: 1 0 100%;
+    order: -1;
+  }
+  .av-source-row .atlas-meta:empty {
+    display: none;
+  }
+  .av-source-row .av-source-actions {
+    margin-inline-start: auto;
+  }
+}
+.av-source-row-title {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--av-ink);
+  overflow-wrap: anywhere;
+}
+.av-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Shelf: covers standing on boards, in the light of a lamp above them. */
+.av-shelf-root {
+  --cover-h: 216px;
+  --lib-shade: color-mix(in srgb, var(--paper) 30%, black);
+  --lib-near: color-mix(in srgb, var(--lib-shade) 70%, transparent);
+}
+[data-theme="light"] .av-shelf-root {
+  --lib-shade: var(--atlas-ink);
+  --lib-near: color-mix(in srgb, var(--lib-shade) 34%, transparent);
+}
+.av-lib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--av-surface);
+  border-bottom: 1px solid var(--av-border);
+  flex-shrink: 0;
+}
+/* A long name of a topic must not make the list wider than the panel. */
+.av-lib-topics {
+  width: auto;
+  min-width: 0;
+  max-width: min(220px, 100%);
+}
+.av-lib-search {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 340px;
+}
+.av-lib-search .av-input {
+  width: 100%;
+  padding-inline-end: 36px;
+}
+.av-lib-search .av-input::-webkit-search-cancel-button {
+  display: none;
+}
+.av-lib-clear {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--av-muted);
+  cursor: pointer;
+}
+.av-lib-clear:hover {
+  color: var(--av-ink);
+}
+.av-lib-views {
+  margin-inline-start: auto;
+}
+.av-shelf-scroll.av-lib-room {
+  padding: 20px 0 32px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--surface) 70%, transparent),
+    transparent 340px
+  );
+}
+.av-lib-room > .atlas-notice {
+  margin: 0 20px 16px;
+}
+.av-lib-group + .av-lib-group {
+  margin-top: 32px;
+}
+.av-lib-heading {
+  margin: 0;
+  padding: 0 20px 8px;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--av-muted);
+}
+
+/* One source. The list sets the height of its cover, the shape the width. */
+.av-lib-item {
+  --cover-w: calc(var(--cover-h) * var(--cover-ratio));
+  position: relative;
+}
+.av-lib-item[data-shape="page"] {
+  --cover-ratio: 3 / 4;
+}
+.av-lib-item[data-shape="reel"] {
+  --cover-ratio: 9 / 16;
+}
+.av-lib-item[data-shape="photo"] {
+  --cover-ratio: 4 / 3;
+}
+.av-lib-item[data-shape="square"] {
+  --cover-ratio: 1;
+}
+.av-lib-open {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--av-ink);
+  text-align: start;
+  cursor: pointer;
+}
+.av-lib-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Cards: the sources stand side by side on a board. */
+.av-lib-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px 24px;
+  margin: 0;
+  padding: 8px 20px 0;
+  list-style: none;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.av-lib-cards .av-lib-item {
+  width: max(var(--cover-w), 140px);
+}
+/* Every source draws the whole board of its row, so a row that is not full has
+   one too. The colours are solid, so copies on top of each other do not show. */
+.av-lib-cards .av-lib-item::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--cover-h);
+  left: -100vw;
+  width: 200vw;
+  height: 9px;
+  pointer-events: none;
+  background: linear-gradient(
+    color-mix(in srgb, var(--rule) 45%, var(--tint)) 1px,
+    color-mix(in srgb, var(--rule) 82%, var(--tint)) 1px 7px,
+    color-mix(in srgb, var(--rule) 70%, var(--lib-shade)) 7px
+  );
+}
+.av-lib-cards .av-lib-open {
+  display: block;
+}
+.av-lib-cards .av-lib-title {
+  margin-top: 19px;
+}
+.av-lib-cards .av-lib-facts {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* List: the same covers, small, in front of the words. */
+.av-lib-list {
+  --cover-h: 48px;
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+}
+.av-lib-list .av-lib-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--av-border);
+}
+.av-lib-list .av-lib-item:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--tint) 7%, transparent);
+}
+.av-lib-list .av-lib-open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-content: center;
+  column-gap: 14px;
+}
+.av-lib-list .av-lib-open > .av-cover {
+  grid-row: 1 / span 2;
+  place-self: center;
+}
+.av-lib-list .av-lib-title {
+  align-self: end;
+}
+.av-lib-list .av-lib-facts {
+  align-self: start;
+}
+
+/* Covers */
+.av-cover {
+  position: relative;
+  display: block;
+  width: var(--cover-w);
+  height: var(--cover-h);
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow:
+    0 1px 2px var(--lib-near),
+    0 9px 12px -7px var(--lib-near);
+  transition:
+    transform var(--atlas-dur-med) var(--av-ease-out),
+    box-shadow var(--atlas-dur-med) var(--av-ease-out);
+}
+.av-cover:not(.av-skeleton) {
+  background: var(--cover-paper);
+  color: var(--cover-ink);
+}
+.av-lib-item[data-shape="reel"] .av-cover {
+  border-radius: 12px;
+}
+.av-lib-list .av-lib-item .av-cover {
+  border-radius: 3px;
+}
+/* The edge of the cover, and on a page the fold beside its spine. */
+.av-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--av-cover-border);
+}
+.av-lib-cards [data-shape="page"] .av-cover::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, black 16%, transparent),
+    color-mix(in srgb, white 22%, transparent) 3px,
+    color-mix(in srgb, black 14%, transparent) 7px,
+    transparent 13px
+  );
+}
+.av-cover-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity var(--atlas-dur-slow) var(--av-ease-out);
+}
+.av-cover-picture-ready {
+  opacity: 1;
+}
+.av-cover-name {
+  position: absolute;
+  inset: 14px 14px auto 20px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: var(--atlas-text-section);
+  line-height: 22px;
+  font-weight: var(--weight);
+  letter-spacing: calc(var(--tracking) / 4);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.av-lib-item[data-shape="reel"] .av-cover-name {
+  inset-inline: 12px;
+  font-size: var(--atlas-text-control);
+  line-height: 18px;
+}
+.av-cover-motif {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 40%;
+  fill: currentColor;
+}
+.av-cover-mark {
+  fill: var(--cover-mark);
+}
+/* A note is a page of its own paper with its first words on the lines. */
+.av-cover-page {
+  --line: 18px;
+  --line-ink: color-mix(in srgb, currentColor 16%, transparent);
+  --rules: linear-gradient(transparent calc(100% - 1px), var(--line-ink) 0) 0 0 /
+    100% var(--line);
+  position: absolute;
+  inset: 0;
+  padding-block-start: var(--line);
+  padding-inline: 28px 12px;
+  background: var(--rules);
+}
+.av-cover-page[data-ruling="squared"] {
+  background:
+    var(--rules),
+    linear-gradient(90deg, transparent calc(100% - 1px), var(--line-ink) 0) 0 0 /
+      var(--line) 100%;
+}
+.av-cover-page[data-ruling="dotted"] {
+  background: radial-gradient(
+      circle at 50% calc(100% - 2px),
+      color-mix(in srgb, currentColor 34%, transparent) 1px,
+      transparent 1.5px
+    )
+    0 0 / var(--line) var(--line);
+}
+.av-cover-page::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 20px;
+  width: 1px;
+  background: var(--cover-mark);
+}
+.av-cover-words {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
+  font-family: var(--atlas-font-reading);
+  font-size: var(--atlas-text-label);
+  line-height: var(--line);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+/* Too small for words: the drawing fills the cover. */
+.av-lib-list :is(.av-cover-name, .av-cover-words) {
+  display: none;
+}
+.av-lib-list .av-cover-motif {
+  height: 100%;
+}
+.av-lib-list .av-cover-page {
+  --line: 8px;
+}
+.av-lib-list .av-cover-page::before {
+  inset-inline-start: 8px;
+}
+
+/* "Ask about this" shows on the source in use. It stays in the Tab order. */
+.av-lib-item .av-lib-ask {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: var(--atlas-text-label);
+  opacity: 0;
+  pointer-events: none;
+}
+.av-lib-cards .av-lib-ask {
+  position: absolute;
+  top: calc(var(--cover-h) - 8px);
+  left: 8px;
+  width: calc(var(--cover-w) - 16px);
+  max-width: 180px;
+  padding-inline: 4px;
+  translate: 0 -100%;
+  transition:
+    opacity var(--atlas-dur-med) var(--av-ease-out),
+    translate var(--atlas-dur-med) var(--av-ease-out);
+}
+.av-lib-item:is(:hover, :focus-within) .av-lib-ask {
+  opacity: 1;
+  pointer-events: auto;
+}
+.av-lib-cards .av-lib-item:is(:hover, :focus-within) .av-cover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 4px var(--lib-near),
+    0 16px 18px -9px var(--lib-near);
+}
+.av-lib-cards .av-lib-item:is(:hover, :focus-within) .av-lib-ask {
+  translate: 0 calc(-100% - 6px);
+}
+/* The ring goes round the cover. It takes this many classes to replace the
+   ring of the theme. */
+.av-shelf-root .av-lib-cards .av-lib-item .av-lib-open:focus-visible {
+  outline: none;
+}
+.av-lib-cards .av-lib-open:focus-visible .av-cover {
+  outline: 2px solid var(--tint);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .av-lib-item .av-lib-ask {
+    min-height: 40px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 480px) {
+  .av-shelf-root {
+    --cover-h: 200px;
+  }
+  .av-lib-cards {
+    gap: 24px 16px;
+  }
+  .av-lib-cards,
+  .av-lib-bar,
+  .av-lib-heading {
+    padding-inline: 16px;
+  }
+  .av-lib-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-cover,
+  .av-cover-picture,
+  .av-lib-cards .av-lib-ask {
+    transition: none;
+  }
+  .av-lib-cards .av-lib-item:is(:hover, :focus-within) .av-cover {
+    transform: none;
+  }
+  .av-lib-cards .av-lib-item:is(:hover, :focus-within) .av-lib-ask {
+    translate: 0 -100%;
+  }
+}
+
+/* Reader */
+.atlas-vis.av-drawer-backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.av-drawer-panel .av-drawer-header {
+  flex-wrap: wrap;
+}
+.av-drawer-panel .av-drawer-title-wrap {
+  flex: 1 1 240px;
+  align-items: flex-start;
+}
+.av-drawer-title-wrap > .av-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.av-drawer-names {
+  min-width: 0;
+}
+.av-drawer-names .av-drawer-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--atlas-text-section);
+  line-height: 24px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.av-drawer-names .atlas-meta {
+  overflow-wrap: anywhere;
+}
+
+/* Map */
+.av-map-tip {
+  max-width: 280px;
+  padding: 6px 9px;
+  border: 1px solid var(--av-border-strong);
+  border-radius: 7px;
+  background: var(--av-surface);
+  color: var(--av-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  text-align: start;
+}
+.av-map-tip strong {
+  font-weight: 600;
+}
+.av-map-tip .av-dot {
+  display: inline-block;
+  margin-inline-end: 6px;
+}
+.av-map-view {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 6px;
+}
+.av-map-more {
+  display: grid;
+  gap: 8px;
+  padding-top: 6px;
+}
+.av-map-more p {
+  margin: 4px 0 0;
+}
+.av-graph-root .av-graph-hud {
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+/* The list of matches hangs out of the panel, so it must not be cut off. */
+.av-graph-root .av-graph-hud:has(.av-hud-autocomplete) {
+  overflow: visible;
+}
+.av-graph-root .av-node-card small {
+  font-size: 13px;
+}
+.av-map-message {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  padding: 16px;
+  overflow: auto;
+}
+:is(.av-graph-root-bare, .av-graph-root-list) .av-sky-toggle {
+  display: none;
+}
+.av-map-list-layout {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 12px;
+  padding: 12px;
+  overflow: auto;
+  cursor: default;
+  background: var(--av-canvas);
+}
+.av-graph-root .av-map-list-layout .av-graph-hud {
+  position: relative;
+  top: auto;
+  left: auto;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+}
+.av-map-list-pane {
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 860px;
+}
+.av-map-list-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--av-muted);
+}
+.av-map-list {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--av-canvas);
+  color: var(--av-ink);
+}
+.av-map-list > :is(h2, p) {
+  margin: 0;
+}
+.av-map-list-pane .av-map-list {
+  height: auto;
+  overflow: visible;
+  padding: 8px 0 0;
+}
+
+/* Analyst */
+[data-testid="atlas-analyst-drawer"]:focus {
+  outline: none;
+}
+.atlas-analyst-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.atlas-analyst-scope {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.atlas-analyst-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+.atlas-analyst-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.atlas-analyst-report {
+  max-height: 340px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.atlas-analyst-report:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 2px;
+}
+
+.av-shelf-root .atlas-empty {
+  width: calc(100% - 32px);
+  margin-block: 48px;
+}
+
+/* The topics of the source in the reader. */
+.av-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 7px 14px;
+  background: var(--av-surface);
+  border-bottom: 1px solid var(--av-border);
+  flex-shrink: 0;
+  /* Many topics must leave room for the text below them. */
+  max-height: 30%;
+  overflow-y: auto;
+}
+.av-topics-notice {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+  color: var(--av-ink);
+}
+.av-topics [role="status"]:empty {
+  display: none;
+}
+.av-topics-list {
+  display: contents;
+  list-style: none;
+}
+.av-topic {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 32px;
+  padding-inline-start: 10px;
+  border: 1px solid var(--av-border);
+  border-radius: var(--av-radius-sm);
+  background: var(--av-elevated);
+  color: var(--av-ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.av-topic button {
+  width: 30px;
+  min-height: 30px;
+  color: var(--av-ink-secondary);
+}
+.av-topic button:hover {
+  color: var(--av-ink);
+  background: var(--av-hover);
+}
+.av-topic button:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: -2px;
+}
+.av-topics-add {
+  display: flex;
+  gap: 6px;
+}
+.av-topics-add[hidden] {
+  display: none;
+}
+.av-topics-add .av-input {
+  width: 150px;
+  height: 32px;
+}

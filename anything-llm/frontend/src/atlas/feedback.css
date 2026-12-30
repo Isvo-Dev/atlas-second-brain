@@ -1,0 +1,228 @@
+/* Feedback: the bar, the ring, the comment box and the review.
+   Shared classes live in linear-studio.css. */
+
+/* ---------- The bar, and the page that makes room for it ---------- */
+body:has(.atlas-feedback-bar) {
+  --atlas-feedback-bar: 52px;
+}
+
+.atlas-feedback-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9997;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: var(--atlas-feedback-bar);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--atlas-indigo-border);
+  background: var(--atlas-elevated);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+}
+
+.atlas-feedback-bar > p {
+  min-width: 0;
+  margin: 0;
+}
+
+.atlas-feedback-bar > .atlas-feedback-actions {
+  flex-shrink: 0;
+}
+
+body:has(.atlas-feedback-bar) .w-screen.h-screen:not(.fixed) {
+  height: calc(100vh - var(--atlas-feedback-bar));
+  margin-top: var(--atlas-feedback-bar);
+}
+
+body:has(.atlas-feedback-bar) .atlas-mobile-header {
+  top: var(--atlas-feedback-bar);
+}
+
+body:has(.atlas-feedback-bar) .atlas-mobile-drawer {
+  top: var(--atlas-feedback-bar);
+}
+
+body:has(.atlas-feedback-bar) .atlas-mobile-drawer,
+body:has(.atlas-feedback-bar) .atlas-mobile-drawer > .relative {
+  height: calc(100dvh - var(--atlas-feedback-bar));
+}
+
+body:has(.atlas-feedback-bar) .atlas-sidebar.is-narrow .atlas-sidebar-body {
+  top: calc(48px + var(--atlas-feedback-bar));
+}
+
+@media (max-width: 640px) {
+  body:has(.atlas-feedback-bar) {
+    --atlas-feedback-bar: 80px;
+  }
+
+  .atlas-feedback-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.atlas-feedback-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.atlas-feedback-actions.is-end {
+  justify-content: flex-end;
+}
+
+/* ---------- The ring around the part under the pointer ---------- */
+.atlas-feedback-highlight {
+  position: fixed;
+  z-index: 9996;
+  pointer-events: none;
+  border: 2px solid var(--atlas-citation);
+  border-radius: var(--control, 6px);
+  background: color-mix(in srgb, var(--atlas-indigo) 12%, transparent);
+  transition:
+    top 60ms linear,
+    left 60ms linear,
+    width 60ms linear,
+    height 60ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-feedback-highlight {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ---------- The comment box: feedbackPlacement.mjs sets its place and size ---------- */
+.atlas-feedback-box {
+  position: fixed;
+  z-index: 9997;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--atlas-border-strong);
+  border-radius: var(--frame, var(--atlas-radius-card));
+  background: var(--atlas-elevated);
+  box-shadow: var(--relief, var(--atlas-shadow-elevated));
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-sans);
+}
+
+.atlas-feedback-box-label {
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.atlas-input.atlas-feedback-input {
+  font-family: var(--atlas-font-reading);
+  font-size: var(--atlas-text-reading);
+  line-height: 24px;
+}
+
+.atlas-feedback-input:focus-visible,
+.atlas-feedback-kind > select:focus-visible,
+.atlas-feedback-mail-text:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: 1px;
+}
+
+.atlas-feedback-box > .atlas-feedback-input {
+  flex: 1;
+  min-height: 0;
+  resize: none;
+}
+
+/* ---------- The review ---------- */
+.atlas-modal-backdrop.atlas-feedback-review {
+  z-index: 9998;
+}
+
+.atlas-modal-dialog.atlas-feedback-dialog {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  max-height: calc(100vh - 32px);
+  font-family: var(--atlas-font-sans);
+}
+
+.atlas-feedback-dialog:focus {
+  outline: none;
+}
+
+.atlas-feedback-dialog > .atlas-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.atlas-feedback-dialog > .atlas-modal-footer {
+  flex-wrap: wrap;
+}
+
+.atlas-feedback-queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atlas-feedback-queue-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--control, 8px);
+  background: var(--atlas-canvas);
+}
+
+.atlas-feedback-queue-item > .atlas-feedback-input {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.atlas-feedback-kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--atlas-text-label);
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-feedback-kind > .atlas-input {
+  width: auto;
+  min-height: 34px;
+  font-size: var(--atlas-text-control);
+}
+
+.atlas-feedback-mail {
+  display: grid;
+  gap: 10px;
+}
+
+.atlas-feedback-mail-text {
+  max-height: 220px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--atlas-border);
+  border-radius: var(--control, 8px);
+  background: var(--atlas-canvas);
+  color: var(--atlas-ink);
+  font-family: var(--atlas-font-mono);
+  font-size: var(--atlas-text-label);
+  line-height: 19px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

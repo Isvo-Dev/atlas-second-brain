@@ -1,0 +1,108 @@
+/* A temporary chat takes over the window: no sidebar, no workspace bar, a frame
+   and a tint in the theme's second colour. useTemporaryChat.js sets the
+   attribute. Shared classes live in linear-studio.css. */
+html[data-temporary-chat] {
+  --atlas-temporary: var(--accent, var(--atlas-amber-ink));
+}
+
+html[data-temporary-chat]
+  :is(
+    .atlas-sidebar,
+    .atlas-mobile-header,
+    .atlas-mobile-drawer,
+    .atlas-scope-banner
+  ) {
+  display: none !important;
+}
+
+/* The themes paint --wash over the page and over the panel. */
+html[data-temporary-chat] .w-screen.h-screen {
+  --wash: linear-gradient(
+    color-mix(in srgb, var(--atlas-temporary) 9%, transparent),
+    color-mix(in srgb, var(--atlas-temporary) 9%, transparent)
+  );
+}
+
+/* Without the sidebar, the panel gets the same space on every side. */
+html[data-temporary-chat] .atlas-sidebar:not(.is-narrow) + * {
+  margin-inline-start: 16px;
+}
+
+html[data-temporary-chat] .atlas-sidebar.is-narrow + :not(.fixed) {
+  margin: 8px;
+}
+
+/* An outline, because the themes own the border of the panel. */
+html[data-temporary-chat] .atlas-shell-panel:has(> .atlas-temporary-bar) {
+  outline: 3px solid var(--atlas-temporary);
+  outline-offset: -3px;
+}
+
+.atlas-temporary-bar {
+  flex-shrink: 0;
+  padding: 11px 16px 9px;
+  border-bottom: 1px solid var(--atlas-temporary);
+  background: color-mix(in srgb, var(--atlas-temporary) 14%, transparent);
+  font-family: var(--atlas-font-sans);
+  font-size: var(--atlas-text-control);
+  line-height: 20px;
+  color: var(--atlas-ink);
+}
+
+.atlas-temporary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.atlas-temporary-row > svg {
+  flex-shrink: 0;
+  color: var(--atlas-temporary);
+}
+
+.atlas-temporary-row > p {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+}
+
+.atlas-temporary-row strong {
+  font-weight: 600;
+}
+
+.atlas-temporary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atlas-temporary-bar .atlas-btn[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.atlas-temporary-error {
+  margin: 8px 0 0;
+  color: var(--atlas-rose-ink);
+}
+
+/* Where the question waits, over the page that was opened instead. Under the bar that says where Atlas searches, and far from the message box. */
+.atlas-notice.atlas-temporary-notice {
+  position: fixed;
+  top: calc(var(--atlas-bar-end, 4px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.atlas-temporary-notice p {
+  flex: 1 1 240px;
+  margin: 0;
+}

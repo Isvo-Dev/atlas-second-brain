@@ -1,0 +1,368 @@
+/* The sidebars, their bottom block, Home and the voice window.
+   Shared classes live in linear-studio.css. */
+
+/* ---------- Wide window: beside the content ---------- */
+.atlas-sidebar:not(.is-narrow) {
+  flex-shrink: 0;
+}
+
+.atlas-sidebar.is-settings:not(.is-narrow) {
+  width: 292px;
+}
+
+/* Keeps the space above the logo inside. Otherwise it pushes the sidebar down, and the whole window can slide up. */
+.atlas-sidebar.is-settings:not(.is-narrow) .atlas-sidebar-body {
+  display: flow-root;
+}
+
+/* The button that opens the sidebar again lies over the start of the banner. */
+.atlas-sidebar.is-closed:not(.is-narrow) + * .atlas-scope-banner {
+  padding-inline-start: 48px;
+}
+
+/* On a phone the header is fixed over the top of the content. */
+.atlas-mobile-header ~ .atlas-scope-banner {
+  margin-top: 64px;
+}
+
+.atlas-mobile-header ~ .atlas-home {
+  padding-top: 64px;
+}
+
+/* ---------- Narrow window: a bar on top, the sidebar opens over the content ---------- */
+:has(> .atlas-sidebar.is-narrow) {
+  flex-direction: column;
+}
+
+.atlas-sidebar-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px;
+}
+
+/* A surface of its own, because the bar can lie on the night sky. */
+.atlas-sidebar-bar .atlas-sidebar-toggle {
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: var(--atlas-radius-pill);
+  background: var(--atlas-elevated);
+}
+
+.atlas-sidebar.is-open .atlas-sidebar-bar .atlas-sidebar-toggle {
+  position: relative;
+  z-index: 51;
+}
+
+/* The content fills the rest. A save bar can stand between the two. */
+.atlas-sidebar.is-narrow + :not(.fixed),
+.atlas-sidebar.is-narrow + .fixed + * {
+  flex: 1 1 0;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 8px 8px;
+}
+
+.atlas-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: var(--atlas-backdrop);
+}
+
+.atlas-sidebar.is-narrow .atlas-sidebar-body {
+  position: fixed;
+  top: 48px;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  width: min(292px, calc(100vw - 48px));
+  height: auto;
+  padding: 0 0 8px 8px;
+  transition:
+    left var(--atlas-dur-med) var(--atlas-ease-out),
+    visibility var(--atlas-dur-med);
+}
+
+.atlas-sidebar.is-narrow.is-closed .atlas-sidebar-body {
+  left: -300px;
+  visibility: hidden;
+}
+
+.atlas-sidebar.is-narrow .atlas-sidebar-body > .atlas-shell-panel {
+  height: 100%;
+  margin: 0;
+}
+
+/* ---------- New chat and search stay in place, the lists scroll ---------- */
+/* The room around them is for the focus ring, which the panel cuts off. */
+.atlas-side-top {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 4px;
+}
+
+.atlas-side-lists {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.atlas-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin-top: 12px;
+  padding-inline: 8px 6px;
+}
+
+.atlas-side-title {
+  margin: 0;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-side-empty {
+  padding: 4px 8px;
+}
+
+/* ---------- One look for every button of a sidebar ---------- */
+.atlas-ws-row,
+.atlas-thread-row,
+.atlas-thread-action,
+.atlas-footer-item,
+.atlas-nav-item {
+  transition:
+    background-color var(--atlas-dur-fast) var(--atlas-ease-out),
+    color var(--atlas-dur-fast) var(--atlas-ease-out);
+}
+
+.atlas-ws-row:hover,
+.atlas-thread-row:hover,
+.atlas-thread-action:hover,
+.atlas-footer-item:hover,
+.atlas-nav-item:hover {
+  background: var(--atlas-hover);
+  color: var(--atlas-ink);
+}
+
+/* The open workspace is only written stronger: the mark is on its open chat.
+   The bar says it without colour. */
+.atlas-thread-row.is-active,
+.atlas-footer-item[aria-pressed="true"],
+.atlas-nav-item.is-active {
+  background: var(--atlas-indigo-bg);
+  color: var(--atlas-ink);
+  box-shadow: inset 3px 0 0 var(--atlas-citation);
+}
+
+/* A look may write the selected name stronger, as Ink does. */
+.atlas-thread-row.is-active {
+  font-weight: var(--atlas-selected-weight, 400);
+}
+
+.atlas-nav-item.is-active {
+  font-weight: var(--atlas-selected-weight, 500);
+}
+
+/* Windows contrast themes leave out backgrounds and shadows. */
+@media (forced-colors: active) {
+  .atlas-thread-row.is-active,
+  .atlas-footer-item[aria-pressed="true"],
+  .atlas-nav-item.is-active {
+    border-inline-start: 3px solid Highlight;
+  }
+}
+
+/* ---------- Workspaces and their chats ---------- */
+.atlas-ws-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline-end: 6px;
+  border-radius: var(--atlas-radius-pill);
+  font-size: var(--atlas-text-control);
+  font-weight: 500;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-ws-link,
+.atlas-thread-link {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0 6px 8px;
+  border-radius: var(--atlas-radius-pill);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-ws-link[aria-current="true"] {
+  font-weight: 600;
+  color: var(--atlas-ink);
+}
+
+.atlas-ws-chats {
+  margin-bottom: 6px;
+  padding-inline-start: 12px;
+}
+
+.atlas-day + .atlas-day {
+  margin-top: 8px;
+}
+
+.atlas-day-title {
+  margin: 0;
+  padding: 2px 8px;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-row-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-row-btn:is(:hover, [aria-expanded="true"]) {
+  background: var(--atlas-hover);
+  color: var(--atlas-ink);
+}
+
+/* A row shows its menu button on demand. It stays reachable by keyboard. */
+:is(.atlas-thread-row, .atlas-ws-row):not(:hover, :focus-within)
+  .atlas-row-btn[aria-expanded="false"] {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  :is(.atlas-thread-row, .atlas-ws-row)
+    .atlas-row-btn.atlas-row-btn[aria-expanded] {
+    opacity: 1;
+  }
+}
+
+.atlas-menu.atlas-row-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 200px;
+}
+
+.atlas-thread-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  padding-inline-end: 6px;
+  border-radius: var(--atlas-radius-pill);
+  font-size: var(--atlas-text-control);
+  font-weight: 400;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-thread-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--atlas-radius-pill);
+  background: transparent;
+  font-size: var(--atlas-text-control);
+  font-weight: 400;
+  color: var(--atlas-ink-muted);
+  text-align: start;
+}
+
+.atlas-thread-action.is-danger {
+  color: var(--atlas-rose-ink);
+}
+
+.atlas-thread-action.is-danger:hover {
+  background: var(--atlas-rose-bg);
+  color: var(--atlas-rose-ink);
+}
+
+/* ---------- Bottom block: on the menu's own background ---------- */
+.atlas-sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--atlas-border);
+}
+
+.atlas-footer {
+  display: flex;
+  gap: 2px;
+}
+
+.atlas-footer-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: none;
+  border-radius: var(--atlas-radius-pill);
+  background: transparent;
+  font-size: var(--atlas-text-label);
+  line-height: 18px;
+  color: var(--atlas-ink-muted);
+}
+
+.atlas-sidebar-toggle.atlas-sidebar-toggle:focus-visible,
+.atlas-ws-link:focus-visible,
+.atlas-row-btn:focus-visible,
+.atlas-thread-link:focus-visible,
+.atlas-thread-action:focus-visible,
+.atlas-footer-item:focus-visible {
+  outline: 2px solid var(--atlas-citation);
+  outline-offset: -2px;
+}
+
+/* ---------- Home: a new chat ---------- */
+.atlas-home .atlas-page-title.atlas-start-title {
+  margin-bottom: 20px;
+}
+
+.atlas-home .atlas-start-title + .atlas-help {
+  margin-bottom: 24px;
+  padding-inline: 16px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-sidebar,
+  .atlas-sidebar .atlas-sidebar-body,
+  .atlas-sidebar-toggle,
+  .atlas-mobile-drawer,
+  .atlas-ws-row,
+  .atlas-thread-row,
+  .atlas-thread-action,
+  .atlas-footer-item {
+    transition-duration: 0.01ms !important;
+  }
+}

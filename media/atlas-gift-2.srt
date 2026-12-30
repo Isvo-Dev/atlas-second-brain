@@ -1,0 +1,161 @@
+1
+00:00:00,800 --> 00:00:03,700
+Atlas
+Controlling your Second Brain
+
+2
+00:00:04,400 --> 00:00:09,200
+One place for everything you read, watch and hear.
+
+3
+00:00:10,500 --> 00:00:14,300
+Your workspaces
+One for each project or topic.
+
+4
+00:00:15,400 --> 00:00:19,300
+Ask your question here
+Type it, or click “Dictate” and speak.
+
+5
+00:00:20,400 --> 00:00:24,700
+Four views of what you know
+Chat, Shelf, Map and Meetings.
+
+6
+00:00:25,500 --> 00:00:30,800
+Click “Add source”
+A file, a podcast, a video, a web page.
+
+7
+00:00:30,800 --> 00:00:34,299
+Click “Shelf” to see all your sources.
+
+8
+00:00:34,699 --> 00:00:39,700
+A project plan, a budget, a market study: all in one place.
+
+9
+00:00:40,466 --> 00:00:44,733
+Type a word to find a title.
+
+10
+00:00:45,000 --> 00:00:50,100
+Click a cover to read it.
+
+11
+00:00:50,300 --> 00:00:56,200
+Ask in your own words.
+
+12
+00:00:56,503 --> 00:01:01,792
+The answer comes from your own sources.
+
+13
+00:01:02,073 --> 00:01:05,452
+Click a source to see the exact page.
+
+14
+00:01:07,800 --> 00:01:09,788
+Click “Map”.
+
+15
+00:01:10,966 --> 00:01:15,324
+Everything you added, in one picture.
+
+16
+00:01:16,961 --> 00:01:22,625
+Each picture is a source. Each line is a link.
+
+17
+00:01:22,700 --> 00:01:28,100
+“By entity”: follow a person or a company.
+
+18
+00:01:29,200 --> 00:01:33,500
+“By idea”: the same thought, in different words.
+
+19
+00:01:33,695 --> 00:01:40,559
+Click a link to read why: the exact words of both.
+
+20
+00:01:40,600 --> 00:01:44,418
+Click “Summarise something” and pick a long report.
+
+21
+00:01:44,848 --> 00:01:48,551
+17 pages in short, on your own computer.
+
+22
+00:01:48,900 --> 00:01:52,699
+Then ask about it. The answer shows the page.
+
+23
+00:01:52,699 --> 00:01:58,005
+Click “Following”: a channel, a podcast, a newsletter.
+
+24
+00:01:58,390 --> 00:02:02,159
+While Atlas is open, new pieces come in by themselves.
+
+25
+00:02:02,199 --> 00:02:06,819
+Click “Research” and name a topic.
+
+26
+00:02:07,800 --> 00:02:12,860
+Atlas looks on the internet for papers, podcasts and videos.
+
+27
+00:02:12,900 --> 00:02:17,493
+Click “Meetings” and ask all of them at once.
+
+28
+00:02:18,100 --> 00:02:21,960
+Atlas shows who said it, and when.
+
+29
+00:02:22,000 --> 00:02:24,597
+Click “Local model” to choose the AI.
+
+30
+00:02:24,799 --> 00:02:29,200
+It can run on your own computer, private and free.
+
+31
+00:02:29,600 --> 00:02:32,500
+Or use your own OpenAI key for hard work.
+
+32
+00:02:32,500 --> 00:02:35,100
+Click “Settings”, then “Appearance”.
+
+33
+00:02:35,263 --> 00:02:38,610
+Choose your look here.
+
+34
+00:02:38,650 --> 00:02:41,500
+Observatory
+
+35
+00:02:41,850 --> 00:02:44,700
+Deep Field
+
+36
+00:02:45,050 --> 00:02:47,900
+Drafting Room
+
+37
+00:02:48,250 --> 00:02:51,100
+Ink
+
+38
+00:02:51,500 --> 00:02:54,900
+Fill it with what you know.
+
+39
+00:02:55,500 --> 00:02:59,200
+Atlas
+Controlling your Second Brain

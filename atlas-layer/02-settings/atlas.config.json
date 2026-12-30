@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "theme": "obsidian-calm",
+  "density": "compact",
+  "simplifiedSettings": true,
+  "showRawSettings": false,
+  "hardwareProfile": "auto",
+  "modelMode": "local-qwen",
+  "activeModel": "qwen3:4b-instruct",
+  "features": {
+    "scopeLock": true,
+    "hardwarePill": true,
+    "saveNote": true,
+    "pdfJump": true,
+    "backup": true,
+    "visualShelf": true,
+    "mindmap3d": true,
+    "silentReels": true,
+    "mcpBridge": true,
+    "voice": true
+  },
+  "workspaceCloudMcp": {},
+  "onlineAi": false,
+  "internetSearch": false
+}
