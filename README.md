@@ -6,11 +6,11 @@ Version of 2 January 2027. This is an early test version.
 
 ## Watch Atlas
 
-[![The film about Atlas: click to open it](media/poster-2.jpg)](media/atlas-gift-2.mp4)
+[![The film about Atlas: click to watch it](media/poster-2.jpg)](https://isvo-dev.github.io/atlas-second-brain/)
 
-**[The film about Atlas (3 minutes, 7 MB)](media/atlas-gift-2.mp4)** · [Subtitles](media/atlas-gift-2.srt)
+**[Watch the film about Atlas (3 minutes, 7 MB)](https://isvo-dev.github.io/atlas-second-brain/)** · [Download it](media/atlas-gift-2.mp4) · [Subtitles](media/atlas-gift-2.srt)
 
-If the film does not start on the page, download it with the button there and open it on your computer.
+The film opens on a small page of its own. If it does not play there, use "Download it", press "View raw" and open the file on your computer.
 
 About the film: the library in it is invented, made for the film. Waiting times are cut and some moments run faster; on the laptop it was filmed on, an answer takes about 20 seconds. The list of finds on the Research page was prepared for the film; in real use Atlas searches the internet for it. The music was written for this film.
 
