@@ -125,6 +125,10 @@ if (!args.includes("--skip-packages")) {
   const list = path.join(ROOT, "atlas-layer/03-icm-vault-sidecar/requirements.txt");
   if (!run("Installing the scan and Office readers", python, ["-m", "pip", "install", "--disable-pip-version-check", "-r", list]))
     fail("Setup is incomplete. The scan, Office and speech readers did not install. Check the connection and folder path, then run setup again.");
+  // Packages can install without a complaint and still be unable to open sound. Then Dictate, Talk and podcasts are dead
+  // until a person tries them, so both ways of opening sound are tried here on a generated tone.
+  if (!run("Checking that sound can be opened", python, [path.join(ROOT, "atlas-layer/03-icm-vault-sidecar/sound_check.py")]))
+    fail("Setup is incomplete. The installed parts cannot open sound, so dictation, voice conversations and podcasts would not work. The lines above say why. Run setup again.");
 }
 
 // Podcasts and sound files are turned into text by a small speech model. Atlas never fetches it by itself, so setup offers it.

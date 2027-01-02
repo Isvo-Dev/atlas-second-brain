@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import Workspace from "@/models/workspace";
 import paths from "@/utils/paths";
+import showToast from "@/utils/toast";
 import { NAME_TAKEN, isReservedName } from "@/atlas/chatScope.mjs";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -34,6 +35,7 @@ export default function NewWorkspaceModal({ hideModal = noop }) {
       // shows in the sidebar - so close this modal either way.
       window.dispatchEvent(new CustomEvent(REFETCH_WORKSPACES_EVENT));
       hideModal();
+      if (message) showToast(message, "info", { autoClose: false });
       navigate(paths.workspace.chat(workspace.slug));
       return;
     }

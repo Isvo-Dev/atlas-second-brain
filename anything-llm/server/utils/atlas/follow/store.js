@@ -88,14 +88,34 @@ function changeFollows(workspace, edit) {
   return answer;
 }
 
-/** Changes one follow. Returns null when a person stopped it in the meantime. */
+const hasFollow = (workspace, id) =>
+  readFollows(workspace).some((one) => one.id === id);
+
+/**
+ * Changes one follow. Returns null, and writes nothing, when it is not there: a person stopped it in the meantime, or the workspace
+ * was deleted and the list now belongs to a new one with the same name.
+ */
 const changeFollow = (workspace, id, edit) =>
-  changeFollows(workspace, (follows) => {
-    const follow = follows.find((one) => one.id === id);
-    if (!follow) return null;
-    edit(follow);
-    return follow;
-  });
+  hasFollow(workspace, id)
+    ? changeFollows(workspace, (follows) => {
+        const follow = follows.find((one) => one.id === id);
+        edit(follow);
+        return follow;
+      })
+    : null;
+
+/** Takes one follow out of the list and returns it. Null, and nothing is written, when it is not there. */
+const takeFollow = (workspace, id) =>
+  hasFollow(workspace, id)
+    ? changeFollows(
+        workspace,
+        (follows) =>
+          follows.splice(
+            follows.findIndex((one) => one.id === id),
+            1
+          )[0]
+      )
+    : null;
 
 /** After a workspace was deleted. It never throws: the workspace is gone either way. */
 function forgetWorkspaceFollows(workspace) {
@@ -116,4 +136,5 @@ module.exports = {
   followNotice,
   forgetWorkspaceFollows,
   readFollows,
+  takeFollow,
 };

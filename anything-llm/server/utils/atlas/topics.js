@@ -169,25 +169,33 @@ async function changeTopics(workspace, filename, { add, remove }) {
 
 /**
  * Takes documents out of a workspace because a person wants that, with the topics of their sources. Atlas itself also takes a
- * document out to read it again: that does not come here, so its topics stay.
+ * document out to read it again: that does not come here, so its topics stay. They also stay while another document of the same
+ * source is in the workspace: a corrected meeting is saved as a new document before the older one goes.
  * @param {() => Promise<any>} remove
  */
 async function removeWithTopics(workspace, docpaths, remove) {
   let gone = [];
   const docIds = [];
   try {
-    if (docpaths.length)
-      gone = (await sourcesOf(workspace))
-        .filter((source) => docpaths.includes(source.docpath))
+    if (docpaths.length) {
+      const sources = await sourcesOf(workspace);
+      const goes = ({ docpath }) => docpaths.includes(docpath);
+      const stay = new Set(
+        sources.filter((one) => !goes(one)).map(({ sourceId }) => sourceId)
+      );
+      gone = sources
+        .filter((one) => goes(one) && !stay.has(one.sourceId))
         .map((source) => {
           docIds.push(source.docId);
           return source.sourceId;
         });
+    }
   } catch (error) {
     console.error("[Atlas] Topics of a deleted source:", error.message);
   }
   const answer = await remove();
   forgetDigests(workspace, docpaths);
+  require("./meetings/store").forgetMeetings(workspace, docpaths);
   if (gone.length)
     await changeTopicsFile(workspace, (sources) =>
       gone.some((id) => Object.hasOwn(sources, id))

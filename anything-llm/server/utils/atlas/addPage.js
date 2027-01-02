@@ -20,7 +20,7 @@ class AddPageError extends Error {}
 const READ_MS = 30_000;
 const NOT_PUBLIC =
   "This address does not lead to the public internet, so Atlas did not open it.";
-// The link reader leaves out a last slash as well.
+/** How the source of a page is called. The link reader leaves out a last slash as well. */
 const sourceOf = (address) => `link://${address.replace(/\/$/, "")}`;
 
 /**
@@ -236,4 +236,4 @@ async function addPage(
   return { already: false, ...(note && { note }) };
 }
 
-module.exports = { addPage, AddPageError };
+module.exports = { addPage, AddPageError, sourceOf };

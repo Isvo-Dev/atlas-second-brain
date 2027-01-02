@@ -61,7 +61,8 @@ function voiceStatus(env = process.env) {
     voice: chosen,
     name: NAMES[chosen],
     online: isOnline(chosen, env),
-    ready: !!env[NEEDS[chosen]],
+    // The OpenAI voice also takes the key of the Keys page, as its own code does.
+    ready: !!(env[NEEDS[chosen]] || (chosen === "openai" && env.OPEN_AI_KEY)),
   };
 }
 

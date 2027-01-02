@@ -441,7 +441,12 @@ if ($DryRun.IsPresent) {
 # ---------------------------------------------------------------------------
 # Live startup
 # ---------------------------------------------------------------------------
-$setUp = @((Join-Path $ServerDir "node_modules"), (Join-Path $CollectorDir "node_modules"), (Join-Path $StorageDir "anythingllm.db"))
+# A restore that was interrupted can leave the database moved aside. The server repairs that when it starts, and it can only do so
+# when it is started. So with the plan of a restore in its place, a missing database does not mean "not set up".
+$database = Join-Path $StorageDir "anythingllm.db"
+$restorePlan = Join-Path $StorageDir "atlas-restore\plan.json"
+$setUp = @((Join-Path $ServerDir "node_modules"), (Join-Path $CollectorDir "node_modules"))
+if (-not (Test-Path -LiteralPath $restorePlan -PathType Leaf)) { $setUp += $database }
 if (@($setUp | Where-Object { -not (Test-Path -LiteralPath $_) }).Count -gt 0 -and -not (Test-LoopbackHttpOk -Uri "${ServerUrl}/api/ping" -TimeoutSec 2)) {
     Stop-WithPlainText "Atlas is not set up yet. Run Setup Atlas first, and wait until it says that Atlas is installed."
 }

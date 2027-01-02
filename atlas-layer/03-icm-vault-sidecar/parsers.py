@@ -13,8 +13,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import base64
+import contextlib
 from email import policy as email_policy
 from email.parser import BytesParser
+import functools
 import html
 import importlib
 import importlib.metadata
@@ -55,6 +57,22 @@ _INDRA_LOCK = threading.Lock()
 _INDRA_CACHE: dict[int, Any] = {}
 _DOCLING_LOCK = threading.Lock()
 _DOCLING_CONVERTER: Any | None = None
+
+
+# PDFium, which reads PDF pages for Atlas and for both readers below, allows one call at a time in a program.
+_PDFIUM_LOCK = threading.RLock()
+
+
+def _one_pdf_at_a_time(read: Callable[..., Any]) -> Callable[..., Any]:
+    """For everything that can use PDFium. Pictures count too: the readers may open them as a page."""
+
+    @functools.wraps(read)
+    def locked(file_path: Path, **kwargs: Any) -> Any:
+        uses_it = Path(file_path).suffix.lower() in TIER1_PDF_EXTS | TIER1_IMAGE_EXTS
+        with _PDFIUM_LOCK if uses_it else contextlib.nullcontext():
+            return read(file_path, **kwargs)
+
+    return locked
 
 
 @dataclass
@@ -197,6 +215,7 @@ def _extract_page_text_from_indra_item(item: Any) -> str:
     return ""
 
 
+@_one_pdf_at_a_time
 def parse_with_indra(
     file_path: Path,
     *,
@@ -305,6 +324,7 @@ def _read_as_pictures(document, indexes: list[int], threads: int | None) -> dict
     return {indexes[int(n) - 1]: text.strip() for n, text in zip(found[1::2], found[2::2]) if int(n) <= len(indexes)}
 
 
+@_one_pdf_at_a_time
 def parse_pdf_text(file_path: Path, *, threads: int | None = None) -> ParseResult | None:
     """A PDF page by page: its own text, and the picture reader for the pages without. None when no page has text."""
     try:
@@ -337,6 +357,7 @@ def parse_pdf_text(file_path: Path, *, threads: int | None = None) -> ParseResul
     )
 
 
+@_one_pdf_at_a_time
 def parse_with_docling(
     file_path: Path,
     *,

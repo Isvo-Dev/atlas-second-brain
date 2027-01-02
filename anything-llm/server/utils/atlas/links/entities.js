@@ -2,6 +2,8 @@
  * People, organisations and products: which spellings are one name, and where each stands in a text. The rules are strict.
  * Where it is not certain who is meant, such as a first name alone, there is no name, because no link is better than a wrong one.
  */
+const { atOnce } = require("../chatFirst");
+
 const TYPES = ["person", "organisation", "product"];
 /** Words that a small model takes for a name. Compared without capitals. */
 const COMMON = new Set(
@@ -87,13 +89,22 @@ const initials = (name) =>
     .map((word) => word[0])
     .join("");
 
+/** Whether one of the texts passes. */
+function* someText(texts, passes) {
+  for (const text of texts) {
+    if (passes(text)) return true;
+    yield;
+  }
+  return false;
+}
+
 /**
- * Joins what was found in the sources of one workspace.
+ * Joins what was found in the sources of one workspace. With many texts this takes long, so it is done in turns.
  * @param {{docId: string, name: string, type: string}[]} found
  * @param {string[]} texts - all texts of the workspace, to see how a word is used
- * @returns {{key: string, name: string, type: string, spellings: string[]}[]}
+ * @returns {Generator<void, {key: string, name: string, type: string, spellings: string[]}[]>}
  */
-function joinNames(found, texts) {
+function* findNames(found, texts) {
   // One vote for each source. The same name can be read as a company in one source and as a product in another.
   const votes = new Map();
   for (const { docId, name: raw, type } of found) {
@@ -117,16 +128,20 @@ function joinNames(found, texts) {
     spellings: [...names.keys()],
   }));
 
-  const isCommonWord = ({ key, type }) =>
-    !key.includes(" ") &&
-    type !== "person" &&
-    texts.some((text) => text.includes(key) && finder(key).test(text));
+  function* isCommonWord({ key, type }) {
+    if (key.includes(" ") || type === "person") return false;
+    return yield* someText(
+      texts,
+      (text) => text.includes(key) && finder(key).test(text)
+    );
+  }
 
   const long = all.filter(({ key }) => key.includes(" "));
   const short = all.filter(({ key }) => !key.includes(" "));
   const kept = [];
   // The longest form comes first, and every other form is compared with it and never with a form in between.
   for (const one of long.sort((a, b) => b.key.length - a.key.length)) {
+    yield;
     const same =
       one.type === "person"
         ? kept.filter(
@@ -155,7 +170,7 @@ function joinNames(found, texts) {
         people[0].spellings.push(...one.spellings);
       continue;
     }
-    if (people.length || isCommonWord(one)) continue;
+    if (people.length || (yield* isCommonWord(one))) continue;
     if (called.length === 1) called[0].spellings.push(...one.spellings);
     else if (called.length) continue;
     else if (organisations.length === 1 && organisations[0].type === one.type)
@@ -177,7 +192,7 @@ function joinNames(found, texts) {
     );
     if (
       !kept.some((k) => k !== one && k.name === letters) &&
-      texts.some((text) => said.test(text))
+      (yield* someText(texts, (text) => said.test(text)))
     )
       one.spellings.push(letters);
   }
@@ -186,6 +201,8 @@ function joinNames(found, texts) {
     spellings: [...new Set(one.spellings)],
   }));
 }
+
+const joinNames = (found, texts) => atOnce(findNames(found, texts));
 
 /** "Berg" is not Anna Berg in "Tom Berg", and "Halden" is not Halden Packaging in "Halden Shipping". */
 function standsAlone(text, at, length, type) {
@@ -203,12 +220,13 @@ function standsAlone(text, at, length, type) {
 
 /**
  * Where the names stand in one text. Of two names at one place the longer counts: "Halden Labs" is not "Halden".
- * @returns {Map<string, {at: number, length: number}[]>} by the key of the name
+ * @returns {Generator<void, Map<string, {at: number, length: number}[]>>} by the key of the name
  */
-function placesOf(names, text, tokens = tokensOf(text)) {
+function* findPlaces(names, text, tokens = tokensOf(text)) {
   const hits = [];
   for (const { key, type, spellings } of names)
     for (const spelling of spellings) {
+      yield;
       if (!words(spelling).every((word) => tokens.has(word))) continue;
       const part = key.includes(" ") && !spelling.includes(" ");
       for (const match of text.matchAll(finder(spelling)))
@@ -219,6 +237,7 @@ function placesOf(names, text, tokens = tokensOf(text)) {
   const taken = [];
   const places = new Map();
   for (const { key, at, length } of hits) {
+    yield;
     if (taken.some((one) => at < one.at + one.length && one.at < at + length))
       continue;
     taken.push({ at, length });
@@ -229,11 +248,15 @@ function placesOf(names, text, tokens = tokensOf(text)) {
   return places;
 }
 
+const placesOf = (...given) => atOnce(findPlaces(...given));
+
 const tokensOf = (text) => new Set(words(text));
 
 module.exports = {
   TYPES,
   core,
+  findNames,
+  findPlaces,
   finder,
   isPossible,
   joinNames,

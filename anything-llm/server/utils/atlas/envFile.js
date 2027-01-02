@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { parse } = require("dotenv");
+const { isSecret } = require("./keyStore");
 const { pause } = require("./renameWhenFree");
 const { replaceFile } = require("./replaceFile");
 
@@ -180,6 +181,36 @@ function lineOf(name, value) {
   throw error;
 }
 
+// One setting as dotenv reads it. Its value can go over more than one line.
+const SETTING =
+  /^\s*(?:export\s+)?[\w.-]+(?:\s*=\s*?|:\s+?)(?:\s*'(?:\\'|[^'])*'|\s*"(?:\\"|[^"])*"|\s*`(?:\\`|[^`])*`|[^#\r\n]+)?[^\S\r\n]*(?:#.*)?$/gm;
+
+/** The settings of before, without each key that was locked, removed or replaced since. */
+function withoutOldKeys(text, next) {
+  return text.replace(SETTING, (setting) =>
+    Object.entries(parse(setting)).every(
+      ([name, value]) => !value || !isSecret(name) || next[name] === value
+    )
+      ? setting
+      : ""
+  );
+}
+
+/** The settings of before can hold an old key from an earlier save. The new settings are saved already, so a failure here is no failed save. */
+function cleanLastGood(next) {
+  try {
+    const good = read(LAST_GOOD);
+    const clear = good && withoutOldKeys(good, next);
+    if (clear === good) return;
+    const { mode } = fs.statSync(LAST_GOOD);
+    replaceFile(LAST_GOOD, clear, { part: PART, mode });
+  } catch (error) {
+    console.warn(
+      `[Atlas] An old key can still be readable in server/.env.last-good (${error.code ?? error.name}). The next save tries again.`
+    );
+  }
+}
+
 // What this process knows to be in the file. Whatever differs from it in the
 // file was written by a person or another program, and stays.
 let known = parse(read(ENV_FILE) ?? "");
@@ -228,16 +259,11 @@ function saveSettings(mine, clean, keyStore = null) {
       if (!whole || lines.sort().join() !== before.sort().join()) {
         const mode =
           fs.statSync(ENV_FILE, { throwIfNoEntry: false })?.mode ?? 0o600;
-        // A key that is locked now must not stay readable in the settings of before.
-        const isLocked = (line) =>
-          locked.has(/^\s*(\w+)\s*=/.exec(line)?.[1]);
-        const good =
-          whole &&
-          current
-            .split("\n")
-            .filter((line) => !isLocked(line))
-            .join("\n");
-        if (whole) replaceFile(LAST_GOOD, good, { part: PART, mode });
+        if (whole)
+          replaceFile(LAST_GOOD, withoutOldKeys(current, next), {
+            part: PART,
+            mode,
+          });
         const text = [
           `${FIRST_LINE} ${new Date().toTimeString()}`,
           HAS_LAST_LINE,
@@ -252,9 +278,10 @@ function saveSettings(mine, clean, keyStore = null) {
       }
       known = { ...known, ...mine };
       // A setting that is not set has no line, also when a damaged file is written again.
+      // A locked key is not in the file, so the next save has to hand it on again.
       for (const name of Object.keys(known))
-        // A locked key is not in the file, so the next save has to hand it on again.
         if (known[name] === null || locked.has(name)) delete known[name];
+      cleanLastGood(next);
       return true;
     });
   } catch (error) {
@@ -300,7 +327,7 @@ function stopIfDamaged(loaded = known) {
     "If this Atlas is new and was never used, delete the file and start Atlas again. If not, do not delete it, and ask for help.";
   if (good !== null)
     help =
-      "The settings from before the last change are beside it in .env.last-good. To use them, give the file .env another name, if it is there, and rename .env.last-good to .env. A password that was set last is not in them. Then start Atlas again.";
+      "The settings from before the last change are beside it in .env.last-good. To use them, give the file .env another name, if it is there, and rename .env.last-good to .env. A password that was set last is not in them, and neither is a key that was removed or replaced. Then start Atlas again.";
   else if (keysAreGone)
     help =
       "If you have a copy of this file, put it back and start Atlas again. If not, ask for help.";

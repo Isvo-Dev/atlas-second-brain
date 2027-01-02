@@ -5,6 +5,7 @@ const { Workspace } = require("../../models/workspace");
 const { Document } = require("../../models/documents");
 const { multiUserMode, userFromSession, safeJsonParse } = require("../http");
 const { documentsPath, isWithin, sanitizeFileName } = require("../files");
+const { inTurns } = require("./chatFirst");
 const { checkReading } = require("./readableText");
 const {
   getVaultRoot,
@@ -529,9 +530,12 @@ async function getWorkspaceDocumentsMeta(workspace) {
   }
 
   const results = [];
+  // A text is read for every source. With hundreds of them, everything else would wait.
+  const turns = inTurns();
 
   // 1. All ICM originals (PDFs, Office docs, videos, markdown)
   for (const src of originals) {
+    await turns.rest();
     const match = findMatchingDbEntry({
       sourceId: src.source_id,
       sha256: src.sha256,
@@ -594,6 +598,7 @@ async function getWorkspaceDocumentsMeta(workspace) {
 
   // 2. All ICM cited notes (03-notes/)
   for (const note of notes) {
+    await turns.rest();
     const match = findMatchingDbEntry({
       noteId: note.note_id,
       sourceId: note.note_id,
@@ -679,6 +684,7 @@ async function getWorkspaceDocumentsMeta(workspace) {
   const addressOf = recordedAddresses();
   for (const entry of dbEntries) {
     if (entry.matched) continue;
+    await turns.rest();
     const { doc, meta } = entry;
     const address = pageAddress(meta.chunkSource)?.address ?? null;
     const title = shownTitle(meta.title, address) || doc.filename;
@@ -797,6 +803,7 @@ async function embedIngestedSidecarItems(
         originalFilename,
         embedded: false,
         embedError: `Workspace "${slug}" not found in Atlas.`,
+        noWorkspace: true,
       });
       continue;
     }

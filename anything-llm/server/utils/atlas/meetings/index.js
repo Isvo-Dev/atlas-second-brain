@@ -153,6 +153,8 @@ async function readOne(workspace, id) {
   progress.set(id, { state: "reading", share: 0 });
   if (!store.readVectors(workspace, id)) {
     const vectors = await vectorsOf(meeting.lines, tools.embed);
+    // It may have been removed meanwhile.
+    if (!store.readMeetingFile(workspace, id)) return;
     if (vectors) store.saveVectors(workspace, id, vectors);
   }
   const notes = await readMeeting(meeting, {

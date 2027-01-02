@@ -13,3 +13,6 @@ docling>=2.0.0
 # Media STT: Local speech-to-text for audio-bearing reels (CPU int8, MacBook Air safe; optional graceful fallback)
 # License: MIT (faster-whisper + CTranslate2 MIT; Whisper tiny/base weights MIT)
 faster-whisper>=1.0.0
+# PyAV opens every sound for faster-whisper and for podcasts. Both pass the argument metadata_errors, which PyAV 19 no longer knows:
+# with 19.2.0 dictation, voice conversations and podcasts fail. 18.1.1 works. Lift the limit only together with that code.
+av>=11,<19

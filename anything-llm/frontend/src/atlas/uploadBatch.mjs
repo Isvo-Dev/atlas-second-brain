@@ -33,6 +33,19 @@ export async function uploadBatch(files, uploadOne, onProgress = () => {}) {
   return { added: files.length - failed.length, failed, partly };
 }
 
+/** What was saved for a workspace that is not there is in no list, so a person has to hear of it. */
+export function withoutWorkspace(res) {
+  const names = [
+    ...new Set(
+      (res?.embedResults ?? [])
+        .filter((one) => one.noWorkspace)
+        .map((one) => one.workspace)
+    ),
+  ];
+  if (!names.length) return null;
+  return `The files are saved on this computer, but you cannot see them yet: no workspace is called ${names.join(" or ")}. Create a workspace with that name.`;
+}
+
 /** The message after a check of the watched folders. `ok` is false when a file needs a look. */
 export function describeScan(res) {
   const count = res?.embeddedCount ?? res?.ingested_count ?? 0;
@@ -54,6 +67,7 @@ export function describeScan(res) {
       "Could not be added",
       (res?.items ?? []).filter((item) => item?.status === "failed")
     ),
+    withoutWorkspace(res),
   ].filter(Boolean);
   const added =
     count > 0

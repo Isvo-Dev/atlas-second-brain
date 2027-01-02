@@ -167,7 +167,11 @@ stop_plain() {
   exit 2
 }
 
-for part in "${SERVER_DIR}/node_modules" "${COLLECTOR_DIR}/node_modules" "${STORAGE_DIR}/anythingllm.db"; do
+# A restore that was interrupted can leave the database moved aside. The server repairs that when it starts, and it can only do so
+# when it is started. So with the plan of a restore in its place, a missing database does not mean "not set up".
+NEEDED=("${SERVER_DIR}/node_modules" "${COLLECTOR_DIR}/node_modules")
+if [[ ! -f "${STORAGE_DIR}/atlas-restore/plan.json" ]]; then NEEDED+=("${STORAGE_DIR}/anythingllm.db"); fi
+for part in "${NEEDED[@]}"; do
   if [[ ! -e "${part}" ]] && ! http_ok "${SERVER_URL}/api/ping"; then
     stop_plain "Atlas is not set up yet. Run Setup Atlas first, and wait until it says that Atlas is installed."
   fi

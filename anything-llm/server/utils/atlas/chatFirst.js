@@ -62,4 +62,46 @@ async function untilChat(work) {
   }
 }
 
-module.exports = { CHAT_PACE, chatFirst, untilChat, whenChatIsQuiet };
+/** The server does one thing at a time, so a long calculation stops after this time and lets everything else run. */
+const TURN_MS = 12;
+
+/**
+ * Turns for a long calculation. It is a generator that says `yield` wherever it may stop for a moment.
+ * @param {{afterChat?: boolean}} [options] - afterChat: between two turns it also waits while somebody waits for an answer
+ * @returns {{rest: () => Promise<void>, run: (work: Generator) => Promise<any>}}
+ */
+function inTurns({ afterChat = false } = {}) {
+  let began = performance.now();
+  const isOver = () => performance.now() - began >= TURN_MS;
+  async function rest() {
+    if (!isOver()) return;
+    await new Promise((done) => setImmediate(done));
+    if (afterChat) await whenChatIsQuiet();
+    began = performance.now();
+  }
+  async function run(work) {
+    for (;;) {
+      const { done, value } = work.next();
+      if (done) return value;
+      if (isOver()) await rest();
+    }
+  }
+  return { rest, run };
+}
+
+/** The same calculation in one piece, for something short. */
+function atOnce(work) {
+  for (;;) {
+    const { done, value } = work.next();
+    if (done) return value;
+  }
+}
+
+module.exports = {
+  CHAT_PACE,
+  atOnce,
+  chatFirst,
+  inTurns,
+  untilChat,
+  whenChatIsQuiet,
+};

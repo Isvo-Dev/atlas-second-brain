@@ -14,6 +14,7 @@ import {
 
 export default function NewWorkspaceModal({ closeModal }) {
   const [error, setError] = useState(null);
+  const [notice, setNotice] = useState(null);
   const { t } = useTranslation();
   const { user } = useUser();
   const handleCreate = async (e) => {
@@ -24,9 +25,31 @@ export default function NewWorkspaceModal({ closeModal }) {
     const { workspace, error, message } = user
       ? await Admin.newWorkspace(name)
       : await Workspace.new({ name });
-    if (workspace) window.location.reload();
-    else setError(error ?? message);
+    if (!workspace) setError(error ?? message);
+    else if (error ?? message) setNotice(error ?? message);
+    else window.location.reload();
   };
+
+  if (notice)
+    return (
+      <div className="flex flex-col gap-y-5">
+        <ModalHeader
+          title="Workspace created"
+          onClose={() => window.location.reload()}
+        />
+        <ModalBody>
+          <p className="text-zinc-400 light:text-slate-600 text-sm">{notice}</p>
+        </ModalBody>
+        <ModalFooter>
+          <ModalPrimaryButton
+            type="button"
+            onClick={() => window.location.reload()}
+          >
+            OK
+          </ModalPrimaryButton>
+        </ModalFooter>
+      </div>
+    );
 
   return (
     <form onSubmit={handleCreate} className="flex flex-col gap-y-5">

@@ -8,6 +8,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { setTimeout: pause } = require("node:timers/promises");
+const { sourceOf } = require("../addPage");
 const { FollowProblem, getText } = require("./getFeed");
 const { oneLine, textOfHtml } = require("./readFeed");
 
@@ -70,7 +71,11 @@ async function sourceAt(workspace, chunkSource) {
   const { Document } = require("../../../models/documents");
   const { safeJsonParse } = require("../../http");
   for (const document of await Document.forWorkspace(workspace.id))
-    if (safeJsonParse(document.metadata, {})?.chunkSource === chunkSource)
+    // The reader of links leaves out a last slash, but not that of a whole site.
+    if (
+      safeJsonParse(document.metadata, {})?.chunkSource?.replace(/\/$/, "") ===
+      chunkSource
+    )
       return { docpath: document.docpath, filename: document.filename };
   return null;
 }
@@ -136,7 +141,7 @@ async function saveText({ piece, follow, text, partial, address }) {
         docAuthor: piece.author || follow.name,
         description: oneLine(text, 180),
         docSource: `From ${follow.name}, which this workspace follows.`,
-        chunkSource: `link://${address}`,
+        chunkSource: sourceOf(address),
         published: piece.published ?? "unknown",
         wordCount: words,
         token_count_estimate: Math.round(words * 1.3),
@@ -161,7 +166,7 @@ async function addArticle({ workspace, follow, piece, source, tries, signal }) {
       "The feed gives no address for this piece."
     );
   const { address } = shownAddress(piece.link);
-  const there = await sourceAt(workspace, `link://${address}`);
+  const there = await sourceAt(workspace, sourceOf(address));
   if (there) return { ...there, already: true };
 
   const found = source
@@ -182,7 +187,7 @@ async function addArticle({ workspace, follow, piece, source, tries, signal }) {
         );
       const known = await sourceAt(
         workspace,
-        `link://${shownAddress(page.url).address}`
+        sourceOf(shownAddress(page.url).address)
       );
       if (known) return { ...known, already: true };
       const { success, offline, documents } = await readLink(page.url);

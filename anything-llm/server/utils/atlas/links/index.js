@@ -5,13 +5,13 @@
  *
  * Everything here takes a workspace that the caller has already checked for this user.
  */
-const { joinNames, placesOf, tokensOf } = require("./entities");
-const { sentencesOf, pieceAround } = require("./sentences");
+const { findNames, findPlaces, tokensOf } = require("./entities");
+const { findSentences, pieceAround } = require("./sentences");
 const { placeOf, readable } = require("./text");
 const { pack, closeness, toBuffer, fromBuffer } = require("./vectors");
 const read = require("./read");
 const store = require("./store");
-const { untilChat, whenChatIsQuiet } = require("../chatFirst");
+const { inTurns, untilChat, whenChatIsQuiet } = require("../chatFirst");
 
 /** A name in more sources than this tells none of them apart: at least 8, or a part of all. */
 const MOST_SOURCES = 8;
@@ -33,11 +33,15 @@ const LINK_PACE = { retryMs: 60_000, startMs: 15_000 };
 
 /** @type {Map<string, object>} what was worked out for a text, by its hash. Only the latest are kept. */
 const worked = new Map();
-function workOut(text) {
+function* workOut(text) {
   const hash = read.hashOf(text);
   let known = worked.get(hash);
   if (!known) {
-    known = { hash, tokens: tokensOf(text), sentences: sentencesOf(text) };
+    known = {
+      hash,
+      tokens: tokensOf(text),
+      sentences: yield* findSentences(text),
+    };
     worked.set(hash, known);
     if (worked.size > 1000) worked.delete(worked.keys().next().value);
   }
@@ -49,11 +53,13 @@ async function sourcesOf(workspace) {
   const { getWorkspaceDocumentsMeta } = require("../documents");
   const { savedText } = require("../savedText");
   const sources = [];
+  const turns = inTurns();
   for (const meta of await getWorkspaceDocumentsMeta(workspace)) {
     if (!meta.docpath) continue;
+    await turns.rest();
     const text = await savedText(meta);
     if (!text.trim()) continue;
-    sources.push({ ...meta, text, ...workOut(text) });
+    sources.push({ ...meta, text, ...(await turns.run(workOut(text))) });
   }
   return sources;
 }
@@ -105,8 +111,8 @@ const pairsOf = (list) =>
 const isRead = (found, source) =>
   found.sources[source.docId]?.hash === source.hash;
 
-function linksByName(sources, found) {
-  const names = joinNames(
+function* linksByName(sources, found) {
+  const names = yield* findNames(
     sources
       .filter((source) => isRead(found, source))
       .flatMap((source) =>
@@ -120,7 +126,12 @@ function linksByName(sources, found) {
   /** @type {Map<string, {source: object, passage: object}[]>} */
   const holders = new Map();
   for (const source of sources)
-    for (const [key, places] of placesOf(names, source.text, source.tokens)) {
+    for (const [key, places] of yield* findPlaces(
+      names,
+      source.text,
+      source.tokens
+    )) {
+      yield;
       const passage = bestPlace(source, places);
       if (!passage) continue;
       if (!holders.has(key)) holders.set(key, []);
@@ -130,6 +141,7 @@ function linksByName(sources, found) {
   const everywhere = [];
   const links = [];
   for (const { key, name, type } of names) {
+    yield;
     const list = holders.get(key) ?? [];
     if (list.length > most) {
       everywhere.push(name);
@@ -163,20 +175,25 @@ const pairKey = (a, b) =>
     .sort()
     .join("|");
 
-/** For every two sources their closest ideas, the closest sources first. @returns {{near: number, tries: object[]}[]} */
-function ideaCandidates(sources, found) {
-  const ready = sources
+/**
+ * For every two sources their closest ideas, the closest sources first.
+ * @returns {Generator<void, {near: number, tries: object[]}[]>}
+ */
+function* ideaCandidates(sources, found) {
+  // Taken together first: what was found can change between two turns.
+  const known = sources
     .filter((source) => isRead(found, source))
-    .map((source) => {
-      const { ideas, vectors } = found.sources[source.docId];
-      const packed = vectors && fromBuffer(Buffer.from(vectors, "base64"));
-      return packed?.count === ideas.length && ideas.length
-        ? { source, ideas, packed }
-        : null;
-    })
-    .filter(Boolean);
+    .map((source) => ({ source, ...found.sources[source.docId] }));
+  const ready = [];
+  for (const { source, ideas, vectors } of known) {
+    yield;
+    const packed = vectors && fromBuffer(Buffer.from(vectors, "base64"));
+    if (packed?.count === ideas.length && ideas.length)
+      ready.push({ source, ideas, packed });
+  }
   const pairs = [];
   for (const [a, b] of pairsOf(ready)) {
+    yield;
     if (sameThing(a.source, b.source)) continue;
     const close = [];
     for (let i = 0; i < a.packed.count; i++)
@@ -215,12 +232,13 @@ const ideaPassage = ({ source, idea }) => {
   );
 };
 
-function linksByIdea(sources, found) {
+function* linksByIdea(sources, found) {
   // One idea gets one name: the one of the closest two passages, when the names are alike. It is never handed on from passage to
   // passage.
   const called = new Map();
   const links = [];
-  for (const { tries } of ideaCandidates(sources, found)) {
+  for (const { tries } of yield* ideaCandidates(sources, found)) {
+    yield;
     const right = tries.find(({ a, b }) => found.pairs[pairKey(a, b)]);
     if (!right) continue;
     const { a, b, near } = right;
@@ -304,12 +322,20 @@ const isRefused = (decisions, { kind, key, a, b }) =>
 
 // ------------------------------------------------------------------ all links of a workspace
 
-/** @type {Map<number, {signature: string, answer: object}>} */
+/** @type {Map<number, {signature: string, found: Promise<{links: object[], everywhere: string[]}>}>} */
 const answers = new Map();
 
-function compute(workspace, sources) {
+function* linksIn(sources, found) {
+  const { links, everywhere } = yield* linksByName(sources, found);
+  return {
+    links: [...links, ...(yield* linksByIdea(sources, found))],
+    everywhere,
+  };
+}
+
+/** What Atlas found itself. With many sources this takes seconds, so it is done in turns, and a chat goes first. */
+function foundLinks(workspace, sources) {
   const found = read.readFound(workspace);
-  const decisions = store.readDecisions(workspace.slug);
   const signature = JSON.stringify([
     sources.map((one) => [
       one.docId,
@@ -318,20 +344,34 @@ function compute(workspace, sources) {
       isRead(found, one),
     ]),
     Object.keys(found.pairs).length,
-    decisions,
   ]);
   const known = answers.get(workspace.id);
-  if (known?.signature === signature) return known.answer;
-  const { links: named, everywhere } = linksByName(sources, found);
-  const links = [
-    ...ownLinks(sources, decisions),
-    ...[...named, ...linksByIdea(sources, found)].filter(
-      (link) => !isRefused(decisions, link)
-    ),
-  ];
-  const answer = { links, everywhere };
-  answers.set(workspace.id, { signature, answer });
-  return answer;
+  if (known?.signature === signature) return known.found;
+  const answer = {
+    signature,
+    found: inTurns({ afterChat: true }).run(linksIn(sources, found)),
+  };
+  answers.set(workspace.id, answer);
+  answer.found.catch(() => {
+    if (answers.get(workspace.id) === answer) answers.delete(workspace.id);
+  });
+  return answer.found;
+}
+
+async function compute(workspace, sources) {
+  const { links, everywhere } = await foundLinks(workspace, sources);
+  // A source can be deleted, and a person can decide something, while this is worked out.
+  const { Document } = require("../../../models/documents");
+  const rows = await Document.forWorkspace(workspace.id);
+  const here = new Set(rows.map(({ docId }) => docId));
+  const decisions = store.readDecisions(workspace.slug);
+  return {
+    links: [
+      ...ownLinks(sources, decisions),
+      ...links.filter((link) => !isRefused(decisions, link)),
+    ].filter(({ a, b }) => here.has(a.docId) && here.has(b.docId)),
+    everywhere,
+  };
 }
 
 const canCompareIdeas = () =>
@@ -342,7 +382,7 @@ const canCompareIdeas = () =>
  */
 async function linksOfWorkspace(workspace) {
   const sources = await sourcesOf(workspace);
-  const answer = compute(workspace, sources);
+  const answer = await compute(workspace, sources);
   const found = read.readFound(workspace);
   const done = sources.filter((source) => isRead(found, source)).length;
   const job = jobs.get(workspace.id);
@@ -438,6 +478,7 @@ async function readWorkspace(given, ask, embed) {
   let failures = 0;
   // Read one, then look again, because sources come and go meanwhile.
   for (;;) {
+    await whenChatIsQuiet();
     const workspace = await current(given);
     if (!workspace) return;
     const found = read.readFound(workspace);
@@ -472,7 +513,10 @@ async function readWorkspace(given, ask, embed) {
   failures = 0;
   let missed = 0;
   let compared = 0;
-  for (const { tries } of ideaCandidates(sources, found))
+  const candidates = await inTurns({ afterChat: true }).run(
+    ideaCandidates(sources, found)
+  );
+  for (const { tries } of candidates)
     for (const { a, b } of tries) {
       const key = pairKey(a, b);
       try {
@@ -596,7 +640,7 @@ async function addOwnLink(workspace, { a, b, about, reason }) {
 
 /** Removes a link. One that Atlas found stays away. @returns {Promise<{undo: string|null}>} an id that brings it back */
 async function removeLink(workspace, id) {
-  const { links } = compute(workspace, await sourcesOf(workspace));
+  const { links } = await compute(workspace, await sourcesOf(workspace));
   const link = links.find((one) => one.id === id);
   if (!link)
     throw new store.LinkError(

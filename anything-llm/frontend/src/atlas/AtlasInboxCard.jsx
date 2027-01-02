@@ -8,7 +8,7 @@ import {
 } from "@phosphor-icons/react";
 import showToast from "@/utils/toast";
 import AtlasAPI from "./api";
-import { describeScan } from "./uploadBatch.mjs";
+import { describeScan, withoutWorkspace } from "./uploadBatch.mjs";
 import "./settings.css";
 
 const DEFAULT_RELAY_URL = "";
@@ -29,6 +29,7 @@ function describeSync(res) {
     `${countOf(deleted, "cloud copy", "cloud copies")} deleted.`,
     repos ? `${countOf(repos, "project card")} added.` : null,
     failed ? `${countOf(failed, "video")} could not be synced.` : null,
+    withoutWorkspace(res),
   ]
     .filter(Boolean)
     .join(" ");

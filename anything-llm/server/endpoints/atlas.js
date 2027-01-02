@@ -87,6 +87,7 @@ const {
 const { checkSetup } = require("../utils/atlas/setupCheck");
 const { PERMISSIONS, userCan } = require("../utils/permissions");
 const { CollectorApi } = require("../utils/collectorApi");
+const { beforeSync } = require("../utils/atlas/syncedFolders");
 const { purgeDocument } = require("../utils/files/purgeDocument");
 const { isPostAddress } = require("../utils/atlas/postAddress");
 const {
@@ -2230,6 +2231,7 @@ function atlasEndpoints(app) {
         payload.ollama_url = getOllamaUrl();
       }
 
+      const noteSaved = await beforeSync();
       const res = await sidecarJson("/inbox/scan", {
         method: "POST",
         body: payload,
@@ -2250,6 +2252,7 @@ function atlasEndpoints(app) {
         (Array.isArray(data.results) && data.results) ||
         (Array.isArray(data.processed) && data.processed) ||
         [];
+      await noteSaved(scannedItems);
 
       const user = await userFromSession(request, response);
       const embedResults = await embedIngestedSidecarItems(scannedItems, {
@@ -2400,6 +2403,7 @@ function atlasEndpoints(app) {
           payload.ollama_url = getOllamaUrl();
         }
 
+        const noteSaved = await beforeSync();
         const res = await sidecarJson("/inbox/sync-cloud", {
           method: "POST",
           body: payload,
@@ -2416,6 +2420,7 @@ function atlasEndpoints(app) {
         const syncedItems = Array.isArray(data.items)
           ? data.items.filter((it) => it && it.status === "synced")
           : [];
+        await noteSaved(syncedItems);
 
         const user = await userFromSession(request, response);
         const isMultiUser = multiUserMode(response);

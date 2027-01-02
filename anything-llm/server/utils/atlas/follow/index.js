@@ -16,6 +16,7 @@ const {
   changeFollows,
   followNotice,
   readFollows,
+  takeFollow,
 } = require("./store");
 
 const MINUTE = 60_000;
@@ -211,6 +212,9 @@ async function startFollow(
   const fresh = known && Date.now() - known.at < FOUND_FOR;
   const found = fresh ? known.found : await findFeed(address);
   const { feed } = found;
+  // To find the feed can take a while.
+  if (!(await stillThere(workspace)))
+    throw new FollowProblem("gone", "This workspace does not exist any more.");
   const at = now();
   const id = crypto.randomUUID();
   const newest = feed.pieces.slice(0, 1).map((piece) =>
@@ -277,10 +281,7 @@ const stopped = new Map();
 
 /** Stops following. What was added stays in the workspace. */
 function stopFollow(workspace, id) {
-  const follow = changeFollows(workspace, (follows) => {
-    const place = follows.findIndex((one) => one.id === id);
-    return place < 0 ? null : follows.splice(place, 1)[0];
-  });
+  const follow = takeFollow(workspace, id);
   if (!follow) return false;
   stopWork(id);
   stopped.set(id, { workspaceId: workspace.id, follow });

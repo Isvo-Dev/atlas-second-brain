@@ -115,11 +115,29 @@ const saveChecks = (workspace, checks) =>
 function deleteMeetingFiles(workspace, id) {
   if (!ID.test(id)) return;
   for (const name of [`${id}.json`, `${id}.vectors.json`])
-    fs.rmSync(fileOf(workspace, name), { force: true });
+    fs.rmSync(fileOf(workspace, name), {
+      force: true,
+      recursive: true, // without it, node does not try a held file again
+      maxRetries: 5,
+      retryDelay: 200,
+    });
   const checks = readChecks(workspace);
   const left = Object.entries(checks).filter(([key]) => !key.includes(id));
   if (left.length < Object.keys(checks).length)
     saveChecks(workspace, Object.fromEntries(left));
+}
+
+/**
+ * After sources were removed, on any screen: a meeting goes with its text. A corrected meeting already names its new text when the
+ * older one goes, so it stays. Never throws: the source is gone either way.
+ */
+function forgetMeetings(workspace, docpaths) {
+  try {
+    for (const { id, docpath } of listMeetingFiles(workspace))
+      if (docpaths.includes(docpath)) deleteMeetingFiles(workspace, id);
+  } catch (error) {
+    console.error("[Atlas] The files of a removed meeting:", error.message);
+  }
 }
 
 /** After a workspace was deleted. Never throws: the workspace is gone either way. */
@@ -139,6 +157,7 @@ function forgetWorkspaceMeetings(workspace) {
 module.exports = {
   changeMeetingFile,
   deleteMeetingFiles,
+  forgetMeetings,
   forgetWorkspaceMeetings,
   listMeetingFiles,
   newMeeting,

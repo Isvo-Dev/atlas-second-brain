@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { CircleNotch } from "@phosphor-icons/react";
 import Workspace from "@/models/workspace";
+import showToast from "@/utils/toast";
 import FollowApi from "./followApi";
 import { keepDraft, placeFor, readDraft } from "./addressDraft.mjs";
 import { KINDS, dayOf, lengthOf, piecesOf } from "./followText.mjs";
@@ -40,8 +41,11 @@ export default function AddFollow({
   }
 
   async function createWorkspace() {
-    const { workspace } = await Workspace.new({ name: newName.trim() });
+    const { workspace, message } = await Workspace.new({
+      name: newName.trim(),
+    });
     if (!workspace) throw new Error("No workspace.");
+    if (message) showToast(message, "info", { autoClose: false });
     onCreated(workspace);
     return workspace;
   }

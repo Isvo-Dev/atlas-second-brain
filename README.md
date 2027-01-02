@@ -2,13 +2,15 @@
 
 **Controlling your Second Brain.** One place on your own computer for everything you read, watch and hear: documents, articles, videos, podcasts and meeting notes. You ask in plain words, and Atlas answers from your own sources and shows the page it came from.
 
-Version of 26 December 2026. This is an early test version.
+Version of 2 January 2027. This is an early test version.
 
 ## Watch Atlas
 
-[![The film about Atlas: click to play](media/poster-2.jpg)](media/atlas-gift-2.mp4)
+[![The film about Atlas: click to open it](media/poster-2.jpg)](media/atlas-gift-2.mp4)
 
-**[Play the film (3 minutes)](media/atlas-gift-2.mp4)** · [Download the film](media/atlas-gift-2.mp4?raw=true) · [Subtitles](media/atlas-gift-2.srt)
+**[The film about Atlas (3 minutes, 7 MB)](media/atlas-gift-2.mp4)** · [Subtitles](media/atlas-gift-2.srt)
+
+If the film does not start on the page, download it with the button there and open it on your computer.
 
 About the film: the library in it is invented, made for the film. Waiting times are cut and some moments run faster; on the laptop it was filmed on, an answer takes about 20 seconds. The list of finds on the Research page was prepared for the film; in real use Atlas searches the internet for it. The music was written for this film.
 
@@ -161,7 +163,7 @@ These are results of small tests with made-up or public examples.
 
 ## Where your data is
 
-Your documents, chats and settings are inside the Atlas folder, in `.local` and in `anything-llm/server/storage`. The AI models are there too. Only the download copies that the installers keep are in your user folder. **If you delete the Atlas folder, you delete your documents and chats too.** Do not send this folder to anyone.
+Your documents, chats and settings are inside the Atlas folder, in `.local` and in `anything-llm/server/storage`. The AI models are there too. Only the download copies that the installers keep are in your user folder. If you remove a source from a workspace, Atlas no longer uses it in answers there, but the file and its text can stay in this folder: in `.local/atlas-vault`, and in `documents`, `vector-cache` and the search index inside `anything-llm/server/storage`. **If you delete the Atlas folder, you delete your documents and chats too.** Do not send this folder to anyone.
 
 ## If something does not work
 

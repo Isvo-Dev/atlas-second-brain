@@ -845,6 +845,7 @@ class ICMVault:
             "original_url": f"/originals/{clean}/{stored_name}",
         }
 
+    @_one_at_a_time
     def discard_original(self, slug: str, source_id: str) -> bool:
         """Takes back a source that was just stored, when the steps after it failed. False when it is not there."""
         clean = validate_slug(slug)

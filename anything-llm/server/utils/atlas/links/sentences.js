@@ -1,4 +1,5 @@
 /** The sentences of a source, each an exact piece of its saved text. A model only names their numbers, so it cannot make one up. */
+const { atOnce } = require("../chatFirst");
 const { partsOf } = require("./text");
 
 const LONGEST = 420;
@@ -21,7 +22,9 @@ function* linesIn(text) {
 }
 
 /** @returns {{start: number, end: number, text: string}[]} */
-function sentencesOf(full) {
+const sentencesOf = (full) => atOnce(findSentences(full));
+
+function* findSentences(full) {
   const found = [];
   for (const part of partsOf(full)) {
     for (const line of linesIn(part.text)) {
@@ -32,6 +35,7 @@ function sentencesOf(full) {
       )) {
         open ??= { from: index, text: "" };
         open.text += segment;
+        yield;
         if (GOES_ON.test(open.text)) continue;
         push(part.start + line.from + open.from, open.text);
         open = null;
@@ -62,4 +66,4 @@ function pieceAround({ start, text }, at, length) {
   return { start: start + from + lead, text: piece.trim() };
 }
 
-module.exports = { sentencesOf, pieceAround, LONGEST };
+module.exports = { sentencesOf, findSentences, pieceAround, LONGEST };
